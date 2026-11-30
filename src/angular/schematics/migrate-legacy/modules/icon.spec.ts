@@ -52,7 +52,7 @@ describe('sbb-icon', () => {
       );
 
       expect(content).toContain(
-        '// The `SbbIconRegistry` is not available in Lyne. Please check the `mergeConfig` documentation to know how to register namespaces and/or interceptors',
+        '// The `SbbIconRegistry` is not available in Lyne. Please check the `mergeConfig` documentation for information about registering namespaces and/or interceptors.',
       );
     });
 
