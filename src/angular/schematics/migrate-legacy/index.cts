@@ -20,6 +20,9 @@ import { CHECKBOX_MIGRATIONS } from './modules/checkbox.cjs';
 import { DATEPICKER_MIGRATIONS } from './modules/datepicker.cjs';
 import { DIALOG_MIGRATIONS } from './modules/dialog.cjs';
 import { FILE_SELECTOR_MIGRATIONS } from './modules/file-selector.cjs';
+import { FORM_FIELD_MIGRATIONS } from './modules/form-field.cjs';
+import { HEADER_LEAN_MIGRATIONS } from './modules/header-lean.cjs';
+import { ICON_MIGRATIONS } from './modules/icon.cjs';
 import { RADIO_BUTTON_PANEL_MIGRATIONS } from './modules/radio-button-panel.cjs';
 import { RADIO_BUTTON_MIGRATIONS } from './modules/radio-button.cjs';
 import { SEARCH_MIGRATIONS } from './modules/search.cjs';
@@ -52,9 +55,9 @@ const MODULE_REGISTRY = {
   datepicker: DATEPICKER_MIGRATIONS,
   dialog: DIALOG_MIGRATIONS,
   'file-selector': FILE_SELECTOR_MIGRATIONS,
-  // 'form-field',
-  // 'header-lean',
-  // 'icon',
+  'form-field': FORM_FIELD_MIGRATIONS,
+  'header-lean': HEADER_LEAN_MIGRATIONS,
+  icon: ICON_MIGRATIONS,
   // 'input',
   // 'lightbox',
   // 'loading-indicator',
