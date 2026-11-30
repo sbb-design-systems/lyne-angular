@@ -49,13 +49,13 @@ const types: TypeMigration[] = [
 const selectors: SelectorMigration[] = [
   { selector: 'sbb-header-lean', replaceWith: 'sbb-header' },
   { selector: 'sbb-header-menu', replaceWith: 'sbb-menu' },
-  { selector: 'a[sbbHeaderMenuItem]', replaceWith: 'sbb-link' },
+  { selector: 'a[sbbHeaderMenuItem]', replaceWith: 'sbb-menu-link' },
 ];
 
 const attributes: AttributeMigration[] = [
   {
     action: 'remove',
-    selector: ['sbb-link[sbbHeaderMenuItem]'],
+    selector: ['sbb-menu-link[sbbHeaderMenuItem]'],
     attribute: 'sbbHeaderMenuItem',
   },
   { action: 'rename', selector: '*', attribute: 'sbbHeaderMenu', replaceWith: 'sbbMenu' },
