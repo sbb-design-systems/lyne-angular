@@ -23,6 +23,7 @@ import { FILE_SELECTOR_MIGRATIONS } from './modules/file-selector.cjs';
 import { FORM_FIELD_MIGRATIONS } from './modules/form-field.cjs';
 import { HEADER_LEAN_MIGRATIONS } from './modules/header-lean.cjs';
 import { ICON_MIGRATIONS } from './modules/icon.cjs';
+import { NOTIFICATION_MIGRATIONS } from './modules/notification.cjs';
 import { PAGINATOR_MIGRATIONS } from './modules/paginator.cjs';
 import { RADIO_BUTTON_PANEL_MIGRATIONS } from './modules/radio-button-panel.cjs';
 import { RADIO_BUTTON_MIGRATIONS } from './modules/radio-button.cjs';
@@ -65,7 +66,7 @@ const MODULE_REGISTRY = {
   // 'lightbox',
   // 'loading-indicator',
   // 'menu',
-  // 'notification',
+  notification: NOTIFICATION_MIGRATIONS,
   'notification-toast': TOAST_MIGRATIONS,
   pagination: PAGINATOR_MIGRATIONS,
   processflow: STEPPER_MIGRATIONS,
