@@ -23,12 +23,14 @@ import { FILE_SELECTOR_MIGRATIONS } from './modules/file-selector.cjs';
 import { FORM_FIELD_MIGRATIONS } from './modules/form-field.cjs';
 import { HEADER_LEAN_MIGRATIONS } from './modules/header-lean.cjs';
 import { ICON_MIGRATIONS } from './modules/icon.cjs';
+import { PAGINATOR_MIGRATIONS } from './modules/paginator.cjs';
 import { RADIO_BUTTON_PANEL_MIGRATIONS } from './modules/radio-button-panel.cjs';
 import { RADIO_BUTTON_MIGRATIONS } from './modules/radio-button.cjs';
 import { SEARCH_MIGRATIONS } from './modules/search.cjs';
 import { SELECT_MIGRATIONS } from './modules/select.cjs';
 import { SIDEBAR_MIGRATIONS } from './modules/sidebar.cjs';
 import { STATUS_MIGRATIONS } from './modules/status.cjs';
+import { STEPPER_MIGRATIONS } from './modules/stepper.cjs';
 import { TABLE_MIGRATIONS } from './modules/table.cjs';
 import { TABS_MIGRATIONS } from './modules/tabs.cjs';
 import { TAG_MIGRATIONS } from './modules/tag.cjs';
@@ -40,7 +42,6 @@ import { TOGGLE_MIGRATIONS } from './modules/toggle.cjs';
 import { TOOLTIP_MIGRATIONS } from './modules/tooltip.cjs';
 import { USERMENU_MIGRATIONS } from './modules/usermenu.cjs';
 import type { MigrateLegacyOptionsSchema } from './schema';
-import { STEPPER_MIGRATIONS } from './modules/stepper.cjs';
 
 // TODO: Add more migrations as they are implemented
 const MODULE_REGISTRY = {
@@ -66,7 +67,7 @@ const MODULE_REGISTRY = {
   // 'menu',
   // 'notification',
   'notification-toast': TOAST_MIGRATIONS,
-  // 'pagination',
+  pagination: PAGINATOR_MIGRATIONS,
   processflow: STEPPER_MIGRATIONS,
   'radio-button': RADIO_BUTTON_MIGRATIONS,
   'radio-button-panel': RADIO_BUTTON_PANEL_MIGRATIONS,
