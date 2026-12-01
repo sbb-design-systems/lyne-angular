@@ -6,7 +6,7 @@ import { createAttributeMigrationRule } from '../migrations/attribute-migration.
 import { createCommentMigrationRule } from '../migrations/comment-migration.cjs';
 import { MigrateLegacyTestUtils } from '../test-utils.cjs';
 
-import { DEPRECATED_INPUT_ATTRIBUTES, INPUT_MIGRATIONS } from './input.cjs';
+import { INPUT_MIGRATIONS } from './input.cjs';
 
 describe('sbb-input', () => {
   const defaultMigration: Rule = () => {
@@ -29,23 +29,20 @@ describe('sbb-input', () => {
         expect(content).toContain('FIXME: the `SbbInputModule` does not exist anymore in Lyne.');
       });
 
-      it.each(DEPRECATED_INPUT_ATTRIBUTES)(
-        'should add comment for %s attribute',
-        async (attribute) => {
-          const content = await migrateTemplate(
-            [
-              '<sbb-form-field>',
-              '  <label>Test</label>',
-              `  <input sbbInput ${attribute}="attribute"/>`,
-              '</sbb-form-field>',
-            ].join('\n'),
-          );
+      it('should add comment for `errorStateMatcher` attribute', async () => {
+        const content = await migrateTemplate(
+          [
+            '<sbb-form-field>',
+            '  <label>Test</label>',
+            `  <input sbbInput [errorStateMatcher]="fn"/>`,
+            '</sbb-form-field>',
+          ].join('\n'),
+        );
 
-          expect(content).toContain(
-            `<!-- FIXME: the \`sbbInput\` is not supported anymore by Lyne, together with its \`${attribute}\` input. -->`,
-          );
-        },
-      );
+        expect(content).toContain(
+          `<!-- FIXME: the \`sbbInput\` is not supported anymore by Lyne, together with its \`errorStateMatcher\` input. -->`,
+        );
+      });
 
       it('should add comment for input with sbbInput', async () => {
         const content = await migrateTemplate(

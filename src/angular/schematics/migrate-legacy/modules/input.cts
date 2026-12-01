@@ -1,11 +1,10 @@
 import type { AttributeMigration, CommentMigration, ModuleMigrations } from '../common.cjs';
 
-export const DEPRECATED_INPUT_ATTRIBUTES = ['errorStateMatcher', 'readonly', 'type'];
-
-const comments: CommentMigration[] = DEPRECATED_INPUT_ATTRIBUTES.map<CommentMigration>((e) => ({
-  selector: `[sbbInput][${e}]`,
-  message: `FIXME: the \`sbbInput\` is not supported anymore by Lyne, together with its \`${e}\` input.`,
-})).concat([
+const comments: CommentMigration[] = [
+  {
+    selector: `[sbbInput][errorStateMatcher]`,
+    message: `FIXME: the \`sbbInput\` is not supported anymore by Lyne, together with its \`errorStateMatcher\` input.`,
+  },
   {
     selector: ['input[sbbInput]', 'textarea[sbbInput]'],
     message:
@@ -15,7 +14,7 @@ const comments: CommentMigration[] = DEPRECATED_INPUT_ATTRIBUTES.map<CommentMigr
     symbol: 'SbbInputModule',
     message: 'FIXME: the `SbbInputModule` does not exist anymore in Lyne.',
   },
-]);
+];
 
 const attributes: AttributeMigration[] = [
   { action: 'remove', selector: ['input', 'textarea'], attribute: 'sbbInput' },
