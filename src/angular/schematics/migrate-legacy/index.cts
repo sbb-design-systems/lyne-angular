@@ -20,19 +20,27 @@ import { CHECKBOX_MIGRATIONS } from './modules/checkbox.cjs';
 import { DATEPICKER_MIGRATIONS } from './modules/datepicker.cjs';
 import { DIALOG_MIGRATIONS } from './modules/dialog.cjs';
 import { FILE_SELECTOR_MIGRATIONS } from './modules/file-selector.cjs';
+import { FORM_FIELD_MIGRATIONS } from './modules/form-field.cjs';
+import { HEADER_LEAN_MIGRATIONS } from './modules/header-lean.cjs';
+import { ICON_MIGRATIONS } from './modules/icon.cjs';
+import { LOADING_INDICATOR_MIGRATIONS } from './modules/loading-indicator.cjs';
+import { NOTIFICATION_MIGRATIONS } from './modules/notification.cjs';
 import { OVERLAY_MIGRATIONS } from './modules/overlay.cjs';
+import { PAGINATOR_MIGRATIONS } from './modules/paginator.cjs';
 import { RADIO_BUTTON_PANEL_MIGRATIONS } from './modules/radio-button-panel.cjs';
 import { RADIO_BUTTON_MIGRATIONS } from './modules/radio-button.cjs';
 import { SEARCH_MIGRATIONS } from './modules/search.cjs';
 import { SELECT_MIGRATIONS } from './modules/select.cjs';
 import { SIDEBAR_MIGRATIONS } from './modules/sidebar.cjs';
 import { STATUS_MIGRATIONS } from './modules/status.cjs';
+import { STEPPER_MIGRATIONS } from './modules/stepper.cjs';
 import { TABLE_MIGRATIONS } from './modules/table.cjs';
 import { TABS_MIGRATIONS } from './modules/tabs.cjs';
 import { TAG_MIGRATIONS } from './modules/tag.cjs';
 import { TEXTAREA_MIGRATIONS } from './modules/textarea.cjs';
 import { TEXTEXPAND_MIGRATIONS } from './modules/textexpand.cjs';
 import { TIME_INPUT_MIGRATIONS } from './modules/time-input.cjs';
+import { TOAST_MIGRATIONS } from './modules/toast.cjs';
 import { TOGGLE_MIGRATIONS } from './modules/toggle.cjs';
 import { TOOLTIP_MIGRATIONS } from './modules/tooltip.cjs';
 import { USERMENU_MIGRATIONS } from './modules/usermenu.cjs';
@@ -53,17 +61,17 @@ const MODULE_REGISTRY = {
   datepicker: DATEPICKER_MIGRATIONS,
   dialog: DIALOG_MIGRATIONS,
   'file-selector': FILE_SELECTOR_MIGRATIONS,
-  // 'form-field',
-  // 'header-lean',
-  // 'icon',
+  'form-field': FORM_FIELD_MIGRATIONS,
+  'header-lean': HEADER_LEAN_MIGRATIONS,
+  icon: ICON_MIGRATIONS,
   // 'input',
   lightbox: OVERLAY_MIGRATIONS,
-  // 'loading-indicator',
+  'loading-indicator': LOADING_INDICATOR_MIGRATIONS,
   // 'menu',
-  // 'notification',
-  // 'notification-toast',
-  // 'pagination',
-  // 'processflow',
+  notification: NOTIFICATION_MIGRATIONS,
+  'notification-toast': TOAST_MIGRATIONS,
+  pagination: PAGINATOR_MIGRATIONS,
+  processflow: STEPPER_MIGRATIONS,
   'radio-button': RADIO_BUTTON_MIGRATIONS,
   'radio-button-panel': RADIO_BUTTON_PANEL_MIGRATIONS,
   search: SEARCH_MIGRATIONS,
