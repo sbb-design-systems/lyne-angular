@@ -21,14 +21,15 @@ const comments: CommentMigration[] = [
       "FIXME: 'jumpMarks' has no counterpart in Lyne. You can slot `sbb-link` elements instead",
   },
   {
-    selector: 'sbb-notification-icon',
+    selector: 'sbb-notification-con',
     message:
       "FIXME: 'sbb-notification-icon' has no counterpart in Lyne. You can use the `iconName` input or the icon slot.",
   },
   {
     symbol: 'SbbNotificationType',
     importedFrom: '@sbb-esta/lyne-angular/notification',
-    message: "FIXME: 'SbbNotificationType' has no counterpart in Lyne.",
+    message:
+      "FIXME: 'SbbNotificationType' has no counterpart in Lyne. Use `SbbNotification['type']` instead.",
   },
 ];
 
