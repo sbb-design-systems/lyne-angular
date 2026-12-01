@@ -21,7 +21,7 @@ const comments: CommentMigration[] = [
       "FIXME: 'jumpMarks' has no counterpart in Lyne. You can slot `sbb-link` elements instead",
   },
   {
-    selector: 'sbb-notification-con',
+    selector: 'sbb-notification-icon',
     message:
       "FIXME: 'sbb-notification-icon' has no counterpart in Lyne. You can use the `iconName` input or the icon slot.",
   },
