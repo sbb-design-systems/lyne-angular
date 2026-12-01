@@ -12,7 +12,10 @@ const importPaths: ImportRewriteOptions[] = [
   },
 ];
 
-const types: TypeMigration[] = [{ from: 'SbbChipList', to: 'SbbChipGroup' }];
+const types: TypeMigration[] = [
+  { from: 'SbbChipsModule', to: 'SbbChipModule' },
+  { from: 'SbbChipList', to: 'SbbChipGroup' },
+];
 
 const selectors: SelectorMigration[] = [
   { selector: 'sbb-chip-list', replaceWith: 'sbb-chip-group' },
