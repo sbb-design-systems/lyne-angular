@@ -31,9 +31,9 @@ describe('sbb-chip', () => {
   describe('should migrate', () => {
     it('imports', async () => {
       const content = await migrateTsFile(
-        "import { SbbFormFieldModule } from '@sbb-esta/angular/chips';",
+        "import { SbbChipsModule } from '@sbb-esta/angular/chips';",
       );
-      expect(content).toBe("import { SbbFormFieldModule } from '@sbb-esta/lyne-angular/chip';");
+      expect(content).toBe("import { SbbChipModule } from '@sbb-esta/lyne-angular/chip';");
     });
 
     it('selector', async () => {
