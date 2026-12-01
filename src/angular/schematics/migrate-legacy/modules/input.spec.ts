@@ -23,7 +23,7 @@ describe('sbb-input', () => {
     describe('comments', () => {
       it('should add comment for module name', async () => {
         const content = await migrateTsFile(
-          ["import { SbbInputModule } from '@sbb-esta/angular/input';"].join('\n'),
+          "import { SbbInputModule } from '@sbb-esta/angular/input';",
         );
 
         expect(content).toContain('FIXME: the `SbbInputModule` does not exist anymore in Lyne.');
