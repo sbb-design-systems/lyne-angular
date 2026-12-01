@@ -24,6 +24,7 @@ import { FORM_FIELD_MIGRATIONS } from './modules/form-field.cjs';
 import { HEADER_LEAN_MIGRATIONS } from './modules/header-lean.cjs';
 import { ICON_MIGRATIONS } from './modules/icon.cjs';
 import { LOADING_INDICATOR_MIGRATIONS } from './modules/loading-indicator.cjs';
+import { MENU_MIGRATIONS } from './modules/menu.cjs';
 import { NOTIFICATION_MIGRATIONS } from './modules/notification.cjs';
 import { PAGINATOR_MIGRATIONS } from './modules/paginator.cjs';
 import { RADIO_BUTTON_PANEL_MIGRATIONS } from './modules/radio-button-panel.cjs';
@@ -66,7 +67,7 @@ const MODULE_REGISTRY = {
   // 'input',
   // 'lightbox',
   'loading-indicator': LOADING_INDICATOR_MIGRATIONS,
-  // 'menu',
+  menu: MENU_MIGRATIONS,
   notification: NOTIFICATION_MIGRATIONS,
   'notification-toast': TOAST_MIGRATIONS,
   pagination: PAGINATOR_MIGRATIONS,
