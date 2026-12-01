@@ -23,6 +23,7 @@ import { FILE_SELECTOR_MIGRATIONS } from './modules/file-selector.cjs';
 import { FORM_FIELD_MIGRATIONS } from './modules/form-field.cjs';
 import { HEADER_LEAN_MIGRATIONS } from './modules/header-lean.cjs';
 import { ICON_MIGRATIONS } from './modules/icon.cjs';
+import { INPUT_MIGRATIONS } from './modules/input.cjs';
 import { LOADING_INDICATOR_MIGRATIONS } from './modules/loading-indicator.cjs';
 import { NOTIFICATION_MIGRATIONS } from './modules/notification.cjs';
 import { PAGINATOR_MIGRATIONS } from './modules/paginator.cjs';
@@ -63,7 +64,7 @@ const MODULE_REGISTRY = {
   'form-field': FORM_FIELD_MIGRATIONS,
   'header-lean': HEADER_LEAN_MIGRATIONS,
   icon: ICON_MIGRATIONS,
-  // 'input',
+  input: INPUT_MIGRATIONS,
   // 'lightbox',
   'loading-indicator': LOADING_INDICATOR_MIGRATIONS,
   // 'menu',
