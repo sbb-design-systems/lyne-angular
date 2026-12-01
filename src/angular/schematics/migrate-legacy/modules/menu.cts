@@ -151,24 +151,47 @@ const attributes: AttributeMigration[] = [
     attribute: 'sbbMenuTriggerFor',
     replaceWith: 'sbbMenu',
   },
+  {
+    action: 'rename',
+    selector: 'sbb-menu',
+    attribute: 'closed',
+    replaceWith: 'close',
+    onlyOutputs: true,
+  },
 ];
 
 const comments: CommentMigration[] = [
   {
-    selector: '[sbbContextmenuTriggerFor][sbbMenuTriggerData], [sbbMenu][sbbMenuTriggerData]',
+    selector: '[sbbMenuTriggerData]',
     message: `FIXME: 'sbbMenuTriggerData' has no counterpart in lyne-angular.`,
   },
   {
-    selector: '[sbbContextmenuTriggerFor][restoreFocus], [sbbMenu][restoreFocus]',
+    selector: '[restoreFocus]',
     message: `FIXME: 'restoreFocus' has no counterpart in lyne-angular.`,
   },
   {
-    selector: '[sbbContextmenuTriggerFor][menuOpened]',
+    selector: '[menuOpened]',
     message: 'FIXME: listen to the `open` event on the menu itself.',
   },
   {
-    selector: '[sbbContextmenuTriggerFor][menuClosed]',
+    selector: '[menuClosed]',
     message: 'FIXME: listen to the `close` event on the menu itself.',
+  },
+  {
+    symbol: 'SBB_MENU_DEFAULT_OPTIONS',
+    message: 'FIXME: SBB_MENU_DEFAULT_OPTIONS does not exist in lyne-angular.',
+  },
+  {
+    selector: 'sbb-menu[xPosition]',
+    message: 'FIXME: `xPosition has no counterpart in lyne-angular.`',
+  },
+  {
+    selector: 'sbb-menu[yPosition]',
+    message: 'FIXME: `yPosition has no counterpart in lyne-angular.`',
+  },
+  {
+    selector: 'ng-template[sbbMenuContent]',
+    message: 'FIXME: `lazy loaded menu content does not exist in lyne-angular.`',
   },
 ];
 

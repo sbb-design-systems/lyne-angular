@@ -38,9 +38,19 @@ describe('sbb-menu', () => {
 
     it('attribute', async () => {
       const migrated = await migrateTemplate(
-        '<button [sbbContextmenuTriggerFor]="menu">Trigger</button>',
+        [
+          '<button [sbbContextmenuTriggerFor]="testMenu">Trigger</button>',
+          '<sbb-menu #testMenu="sbbMenu" (closed)="closeHandler()">',
+          '</sbb-menu>',
+        ].join('\n'),
       );
-      expect(migrated).toBe('<button [sbbMenu]="menu">Trigger</button>');
+      expect(migrated).toBe(
+        [
+          '<button [sbbMenu]="testMenu">Trigger</button>',
+          '<sbb-menu #testMenu="sbbMenu" (close)="closeHandler()">',
+          '</sbb-menu>',
+        ].join('\n'),
+      );
     });
 
     describe('comments', () => {
