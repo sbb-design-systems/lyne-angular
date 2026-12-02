@@ -166,10 +166,10 @@
     "@oxc-parser/binding-wasm32-wasi" "0.158.0"
     lmdb "3.5.9"
 
-"@angular/cdk@22.3.0":
-  version "22.3.0"
-  resolved "https://registry.yarnpkg.com/@angular/cdk/-/cdk-22.3.0.tgz#b4aa3e520c5f209c265bd127e74a1ae00b06abb6"
-  integrity sha512-5qLK4np1a26u/MgCgRzmP/E35DVK9lsMibT2yC22UiK5GCI7epT1bCy9PSmiTIMWNo4d7G2c6XxDWrwo0EmTCQ==
+"@angular/cdk@22.3.2":
+  version "22.3.2"
+  resolved "https://registry.yarnpkg.com/@angular/cdk/-/cdk-22.3.2.tgz#e83c38595e4d3ae53dde723dd282937be5bc2f76"
+  integrity sha512-lX0S2HLATGJh2zaIZm2eqCgD3/O16QnEs2Jz4AITLAgqTit5xjenqGAuLR+Me48QbPXf3FoDlvh2Hi8DBC37Zw==
   dependencies:
     parse5 "^8.0.0"
     tslib "^2.3.0"
