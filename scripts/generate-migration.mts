@@ -40,6 +40,7 @@ if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(module)) {
 const migrationTemplate = `import type {
   AttributeMigration,
   CommentMigration,
+  CssMigration,
   ImportRewriteOptions,
   ModuleMigrations,
   SelectorMigration,
@@ -66,12 +67,17 @@ const attributes: AttributeMigration[] = [
   // TODO
 ];
 
+const css: CssMigration[] = [
+  // TODO
+];
+
 export const ${moduleMigrationsName(module)}: Partial<ModuleMigrations> = {
   importPaths,
   comments,
   types,
   selectors,
   attributes,
+  css,
   // TODO: create and add custom rules if needed
 };
 `;
@@ -82,6 +88,7 @@ import { describe, expect, it } from 'vitest';
 
 import { createAttributeMigrationRule } from '../migrations/attribute-migration.cjs';
 import { createCommentMigrationRule } from '../migrations/comment-migration.cjs';
+import { createCssMigrationRule } from '../migrations/css-migration.cjs';
 import { createImportPathMigrationRule } from '../migrations/import-path-migration.cjs';
 import { createTemplateSelectorMigrationRule } from '../migrations/template-selector-migration.cjs';
 import { createTypeMigrationRule } from '../migrations/type-migration.cjs';
@@ -91,13 +98,14 @@ import { ${moduleMigrationsName(module)} } from './${module}.cjs';
 
 describe('sbb-${module}', () => {
   const defaultMigration: Rule = () => {
-    const { importPaths, comments, types, selectors, attributes } = ${moduleMigrationsName(module)};
+    const { importPaths, comments, types, selectors, attributes, css } = ${moduleMigrationsName(module)};
     return chain([
       createImportPathMigrationRule(importPaths),
       createCommentMigrationRule(comments),
       createTypeMigrationRule(types),
       createTemplateSelectorMigrationRule(selectors),
       createAttributeMigrationRule(attributes),
+      createCssMigrationRule(css),
     ]);
   };
 
@@ -105,6 +113,8 @@ describe('sbb-${module}', () => {
     MigrateLegacyTestUtils.migrateTsFile(content, defaultMigration);
   const migrateTemplate = (template: string) =>
     MigrateLegacyTestUtils.migrateHtmlFile(template, defaultMigration);
+  const migrateCss = (css: string) =>
+    MigrateLegacyTestUtils.migrateCssFile(css, defaultMigration);
 
   describe('should migrate', () => {
     // TODO

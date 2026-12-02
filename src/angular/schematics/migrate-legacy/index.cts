@@ -5,6 +5,7 @@ import type { ModuleMigrations } from './common.cjs';
 import { getProjectScope, isStandardThemeSet } from './common.cjs';
 import { createAttributeMigrationRule } from './migrations/attribute-migration.cjs';
 import { createCommentMigrationRule } from './migrations/comment-migration.cjs';
+import { createCssMigrationRule } from './migrations/css-migration.cjs';
 import { createImportPathMigrationRule } from './migrations/import-path-migration.cjs';
 import { createTemplateSelectorMigrationRule } from './migrations/template-selector-migration.cjs';
 import { createTypeMigrationRule } from './migrations/type-migration.cjs';
@@ -147,6 +148,7 @@ export function migrateLegacy(options: MigrateLegacyOptionsSchema): Rule {
       types: collect(modules, 'types'),
       selectors: collect(modules, 'selectors'),
       attributes: collect(modules, 'attributes'),
+      css: collect(modules, 'css'),
       customRules: collect(modules, 'customRules'),
     };
     return chain([
@@ -164,6 +166,9 @@ export function migrateLegacy(options: MigrateLegacyOptionsSchema): Rule {
         : noop(),
       aggregatedMigrations.attributes.length > 0
         ? createAttributeMigrationRule(aggregatedMigrations.attributes, scope)
+        : noop(),
+      aggregatedMigrations.css.length > 0
+        ? createCssMigrationRule(aggregatedMigrations.css, scope)
         : noop(),
       ...aggregatedMigrations.customRules.map((ruleFactory) => ruleFactory(scope, isStandardTheme)),
     ]);
