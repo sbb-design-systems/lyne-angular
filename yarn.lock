@@ -194,17 +194,17 @@
     yargs "18.2.0"
     zod "4.6.7"
 
-"@angular/common@22.3.0":
-  version "22.3.0"
-  resolved "https://registry.yarnpkg.com/@angular/common/-/common-22.3.0.tgz#a25a55f085e0b4ce3a2b1b88b8290978d8c51688"
-  integrity sha512-bM49PPn/W1GaW9dqqS3n+JfQ7q3Jz7/gBFQV3t6hY45dPYyTcWW0WupM4QLuPWMrcYVRCc2+VnZt7Wihuqx1xQ==
+"@angular/common@22.3.2":
+  version "22.3.2"
+  resolved "https://registry.yarnpkg.com/@angular/common/-/common-22.3.2.tgz#42a8f65111dcc65d6b7dcdf23c040a77e9186fa6"
+  integrity sha512-a0HEimiQT3LjgwVlOO9ZJ1sanmhA4PARJGAZe4LgPgJKIt3asUg/Xlz5TiGwJCixPS5yXjeaGPr3OeLg6AMozA==
   dependencies:
     tslib "^2.3.0"
 
-"@angular/compiler-cli@22.3.0":
-  version "22.3.0"
-  resolved "https://registry.yarnpkg.com/@angular/compiler-cli/-/compiler-cli-22.3.0.tgz#54634872cf77239a37e0512fa975463a3e953bd5"
-  integrity sha512-eSBIg9CdJL7CQhLbNFBKrZw2bFJx9USBi4b6aXaiiLb2/i17qXXuqXkX4pM61JSeAREDEM9tNWteDLLQQovAjg==
+"@angular/compiler-cli@22.3.2":
+  version "22.3.2"
+  resolved "https://registry.yarnpkg.com/@angular/compiler-cli/-/compiler-cli-22.3.2.tgz#312c983a2096749c84d3847dd952fa55c883dedf"
+  integrity sha512-8AYk8kf4McP1h/Agj+2sKwUEUEGpP9wl4zBVjgW6ac3HgiIZ3+9Xk30gBqdV58D1/Q+/z4bi/Jm8qx+/2Zvv2A==
   dependencies:
     "@babel/core" "8.1.0"
     "@jridgewell/sourcemap-codec" "^1.6.0"
@@ -215,40 +215,40 @@
     tslib "^2.3.0"
     yargs "^18.0.0"
 
-"@angular/compiler@22.3.0":
-  version "22.3.0"
-  resolved "https://registry.yarnpkg.com/@angular/compiler/-/compiler-22.3.0.tgz#556a1bf9d26fc4070149b761d0df24366c22b7b1"
-  integrity sha512-a01VbJm4MANutGvsoBIlFl7oej5V67WEmGWhnd6eLZIAat5DyDLFuKD5++l+yHhZx1BaIvOCooyPgAbIEpb64g==
+"@angular/compiler@22.3.2":
+  version "22.3.2"
+  resolved "https://registry.yarnpkg.com/@angular/compiler/-/compiler-22.3.2.tgz#9c9d4f24d8288e430bf9ebb0ded690050bf46edf"
+  integrity sha512-MBg5jcztxulDc0rF49f+bxNXqNjP9ypEMAyrwkw5XprIWDM/RtU0UTmIHSIxvlkP+R7xoxkuiw4giU2Z6llUfw==
   dependencies:
     tslib "^2.3.0"
 
-"@angular/core@22.3.0":
-  version "22.3.0"
-  resolved "https://registry.yarnpkg.com/@angular/core/-/core-22.3.0.tgz#bbedf91e4d31e01353ec1e049364d03ec6aa3733"
-  integrity sha512-wGXoO1eiBa5xPF7Y+Vm9eVj7W7x7drRv3StF2HubXX6l/osaIxeQc9ewaHaWl/teywr/LlGblu5ClKE65wF0Zw==
+"@angular/core@22.3.2":
+  version "22.3.2"
+  resolved "https://registry.yarnpkg.com/@angular/core/-/core-22.3.2.tgz#5bdb0254a701cc0e2df11da9b7506d207a73dee0"
+  integrity sha512-THyY+jSSkwvqp4DdA56RWwt3aHGMzEfe9cHeWELr7TKoFG2nQAaaXtD6t/eDiX/TQQpNmjZa/KZLOIUYbPH/iQ==
   dependencies:
     tslib "^2.3.0"
 
-"@angular/forms@22.3.0":
-  version "22.3.0"
-  resolved "https://registry.yarnpkg.com/@angular/forms/-/forms-22.3.0.tgz#6c9d0626fd0f5354efe273b3eacf87832c190f75"
-  integrity sha512-FHl4I8sYf8ZilX5a5xuxy+fmwmlOlj8oMj5z3KxhgPIMODSrMSacfHVs3cwaxxRxnsUEKRxv6mZiWRgDg17kqA==
+"@angular/forms@22.3.2":
+  version "22.3.2"
+  resolved "https://registry.yarnpkg.com/@angular/forms/-/forms-22.3.2.tgz#b985832543dafacffc7bdb0c2c6e3734861a22cd"
+  integrity sha512-LcwfkNyDU2VNhMKGdd+MqIV3T10H203aEgCcR1QX0/p+743dGYiixLXGCFXVN0ZvhM9m3RNTdtXgma/K/ps8ZQ==
   dependencies:
     "@standard-schema/spec" "^1.0.0"
     tslib "^2.3.0"
     zod "^4.0.10"
 
-"@angular/platform-browser@22.3.0":
-  version "22.3.0"
-  resolved "https://registry.yarnpkg.com/@angular/platform-browser/-/platform-browser-22.3.0.tgz#037b5f283a8f00fdda23790136c097438ff4f5ad"
-  integrity sha512-cbDtSz7gme4EmAnl+GcWLnAloPQRFHUTm/vUW9EDRR/ahO1xWY8Y4vtB9xtxppPIEcbsrAGQzyApXoKLr/cHDg==
+"@angular/platform-browser@22.3.2":
+  version "22.3.2"
+  resolved "https://registry.yarnpkg.com/@angular/platform-browser/-/platform-browser-22.3.2.tgz#e998fb0314a52084e5fab7759a35da60effc2de3"
+  integrity sha512-D4KlAq7PD9tkpyn5NgaIPzVVWNIZZH9hQuXMULxwCsB9XNhaF+0ciGHCvoqHZZA1vnXg84bPeIB3lo38Jnk7ng==
   dependencies:
     tslib "^2.3.0"
 
-"@angular/router@22.3.0":
-  version "22.3.0"
-  resolved "https://registry.yarnpkg.com/@angular/router/-/router-22.3.0.tgz#6d920cbf11984a0242936bfb20a319873a1b83aa"
-  integrity sha512-YrU3YG615f7645Lqrpq6uvtrqIQpbEh9zrzdvMgB9I0oovZbeqE/mQAn+6zQR+yFJQRSbKQkk8UxcVZsVcWJyQ==
+"@angular/router@22.3.2":
+  version "22.3.2"
+  resolved "https://registry.yarnpkg.com/@angular/router/-/router-22.3.2.tgz#5ba64c8b3080652189064449fa2a8a8d65e67344"
+  integrity sha512-0nShDfuXbor2rI4XBaPc8LrszTwH8s2rNbpEDECQ6iAJYNYH3VUXghraG0tuadL8l8O+rfuTkGXocQGaAiSKIA==
   dependencies:
     tslib "^2.3.0"
 
