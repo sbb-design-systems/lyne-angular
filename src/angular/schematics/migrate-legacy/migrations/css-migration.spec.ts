@@ -60,4 +60,40 @@ describe(`sbb-css-migration`, () => {
       '@use "@sbb-esta/lyne-elements" as *; @use "@sbb-esta/lyne-elements" as sbb;',
     );
   });
+
+  it('should replace in inline styles and style bindings', async () => {
+    const content = [
+      "import { Component } from '@angular/core';",
+      '@Component({',
+      "  selector: 'a',",
+      '  template: `<div style="color: var(--sbb-a)" [style.margin]="\'var(--sbb-a)\'"></div>`,',
+      "  styles: ['a { color: var(--sbb-a); }', `b { color: var(--sbb-a-b); }`],",
+      '})',
+      'class A {}',
+      '',
+    ].join('\n');
+    const result = await MigrateLegacyTestUtils.migrateTsFile(content, rule);
+    expect(result).toBe(
+      content.replace(/--sbb-a-b/g, '--sbb-new-a-b').replace(/--sbb-a\)/g, '--sbb-new-a)'),
+    );
+  });
+
+  it('should replace in style attributes of external templates', async () => {
+    const tree = await MigrateLegacyTestUtils.migrateFiles(
+      {
+        '/src/a.html':
+          '<div style="color: var(--sbb-a)" [ngStyle]="{ color: \'var(--sbb-a)\' }"></div>',
+      },
+      rule,
+    );
+    expect(tree.read('/src/a.html')!.toString()).toBe(
+      '<div style="color: var(--sbb-new-a)" [ngStyle]="{ color: \'var(--sbb-new-a)\' }"></div>',
+    );
+  });
+
+  it('should not touch other attributes', async () => {
+    const html = '<div class="--sbb-a" title="var(--sbb-a)"></div>';
+    const tree = await MigrateLegacyTestUtils.migrateFiles({ '/src/a.html': html }, rule);
+    expect(tree.read('/src/a.html')!.toString()).toBe(html);
+  });
 });

@@ -1,17 +1,19 @@
-import type { Rule, SchematicContext, Tree } from '@angular-devkit/schematics';
+import type { Rule } from '@angular-devkit/schematics';
 import { noop } from '@angular-devkit/schematics';
 
 import type { MigrationScope } from '../../utils.cjs';
 import type { CssMigration } from '../common.cjs';
-import { isStyleFile, visitScopedFiles } from '../common.cjs';
+import { createStyleMigrationRule } from '../style-migration.cjs';
 
 /**
- * Creates a rule which replaces CSS custom properties in every stylesheet
- * (`.css`, `.scss`, `.sass`, `.less`) of the workspace (or of the given `scope` only).
+ * Creates a rule which replaces CSS custom properties in stylesheets, inline styles
+ * and `style` bindings of templates (see {@link createStyleMigrationRule}).
  *
  * ```ts
  * createCssMigrationRule([{ from: '--sbb-color-red', to: '--sbb-color-red-default' }]);
  * ```
+ *
+ * Only whole names are replaced: `--sbb-a` does not touch `--sbb-a-b`.
  */
 export function createCssMigrationRule(migrations?: CssMigration[], scope?: MigrationScope): Rule {
   if (!migrations || migrations.length === 0) {
@@ -24,18 +26,13 @@ export function createCssMigrationRule(migrations?: CssMigration[], scope?: Migr
     .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const pattern = new RegExp(`(?<![\\w-])(?:${names.join('|')})(?![\\w-])`, 'g');
 
-  return (tree: Tree, context: SchematicContext) => {
-    visitScopedFiles(tree, scope, (filePath) => {
-      const original = isStyleFile(filePath) ? tree.read(filePath)?.toString('utf-8') : null;
-      if (!original) {
-        return;
-      }
-
-      const updated = original.replace(pattern, (match) => replacements.get(match)!);
-      if (updated !== original) {
-        tree.overwrite(filePath, updated);
-        context.logger.info(`  → Updated CSS variables in '${filePath}'.`);
-      }
-    });
-  };
+  return createStyleMigrationRule(
+    (css) =>
+      [...css.matchAll(pattern)].map((match) => ({
+        offset: match.index,
+        length: match[0].length,
+        insertion: replacements.get(match[0])!,
+      })),
+    scope,
+  );
 }
