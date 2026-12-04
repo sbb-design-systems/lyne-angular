@@ -52,7 +52,7 @@ const attributes: AttributeMigration[] = [
   },
   {
     action: 'rename',
-    selector: 'sbb-chip[removed], sbb-basic-chip[removed]',
+    selector: 'sbb-chip[removed]',
     attribute: 'removed',
     replaceWith: 'delete',
     onlyOutputs: true,
