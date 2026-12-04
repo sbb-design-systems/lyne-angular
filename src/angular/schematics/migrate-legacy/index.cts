@@ -17,6 +17,7 @@ import { BUTTON_MIGRATIONS } from './modules/button.cjs';
 import { CAPTCHA_MIGRATIONS } from './modules/captcha.cjs';
 import { CHECKBOX_PANEL_MIGRATIONS } from './modules/checkbox-panel.cjs';
 import { CHECKBOX_MIGRATIONS } from './modules/checkbox.cjs';
+import { CHIP_MIGRATIONS } from './modules/chip.cjs';
 import { DATEPICKER_MIGRATIONS } from './modules/datepicker.cjs';
 import { DIALOG_MIGRATIONS } from './modules/dialog.cjs';
 import { FILE_SELECTOR_MIGRATIONS } from './modules/file-selector.cjs';
@@ -58,7 +59,7 @@ const MODULE_REGISTRY = {
   captcha: CAPTCHA_MIGRATIONS,
   checkbox: CHECKBOX_MIGRATIONS,
   'checkbox-panel': CHECKBOX_PANEL_MIGRATIONS,
-  // 'chips',
+  chips: CHIP_MIGRATIONS,
   datepicker: DATEPICKER_MIGRATIONS,
   dialog: DIALOG_MIGRATIONS,
   'file-selector': FILE_SELECTOR_MIGRATIONS,
