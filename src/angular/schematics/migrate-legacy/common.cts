@@ -21,6 +21,16 @@ export interface ImportRewriteOptions {
 }
 
 /**
+ * Interface for CSS migrations: a find/replace of a CSS custom property in stylesheets.
+ */
+export interface CssMigration {
+  /** Old custom property name, including the dashes (e.g., '--sbb-color-red') */
+  from: string;
+  /** New custom property name (e.g., '--sbb-color-red-default') */
+  to: string;
+}
+
+/**
  * Base comment interface, used for both templates and symbols.
  */
 interface CommentMigrationBase {
@@ -255,6 +265,7 @@ export interface ModuleMigrations {
   types: TypeMigration[];
   selectors: SelectorMigration[];
   attributes: AttributeMigration[];
+  css: CssMigration[];
   customRules: ((scope?: MigrationScope, isStandardTheme?: boolean) => Rule)[];
 }
 
@@ -349,6 +360,11 @@ export async function getProjectScope(tree: Tree, projectName: string): Promise<
 /** Whether the given file is a TypeScript source file (declaration files excluded). */
 export function isTypeScriptFile(filePath: string): boolean {
   return isMigratableFile(filePath) && filePath.endsWith('.ts') && !filePath.endsWith('.d.ts');
+}
+
+/** Whether the given file is a stylesheet. */
+export function isStyleFile(filePath: string): boolean {
+  return isMigratableFile(filePath) && /\.(css|scss|sass|less)$/.test(filePath);
 }
 
 /** Whether the given file is an external (`templateUrl`) template. */

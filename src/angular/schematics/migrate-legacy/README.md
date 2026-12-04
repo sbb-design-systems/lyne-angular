@@ -34,6 +34,10 @@ This directory contains the migration schematic for converting `@sbb-esta/angula
   Rule factory which replaces legacy selectors with a new element, in external templates (`templateUrl`) as well as in inline templates (`template`).
   It supports several selectors, including tags, classes, attributes, exclusions and any combinations, and also the possibility to change a void tag in a paired one.
 
+- **`migrations/css-migration.cts`**
+  Rule factory which replaces CSS custom properties (`{ from: '--old', to: '--new' }`) in `.css`, `.scss`, `.sass` and `.less` files.
+  Only whole names match, so `--a` does not touch `--a-b`. Modules provide them with the `css` field.
+
 - **`template-migration.cts`**
   Shared foundation of all template migrations: file traversal, inline template lookup, template parsing, selector parsing/matching, attribute removal and edit application.
   Concrete migrations only describe their edits.

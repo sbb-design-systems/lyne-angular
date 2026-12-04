@@ -5,6 +5,7 @@ import type { ModuleMigrations } from './common.cjs';
 import { getProjectScope, isStandardThemeSet } from './common.cjs';
 import { createAttributeMigrationRule } from './migrations/attribute-migration.cjs';
 import { createCommentMigrationRule } from './migrations/comment-migration.cjs';
+import { createCssMigrationRule } from './migrations/css-migration.cjs';
 import { createImportPathMigrationRule } from './migrations/import-path-migration.cjs';
 import { createTemplateSelectorMigrationRule } from './migrations/template-selector-migration.cjs';
 import { createTypeMigrationRule } from './migrations/type-migration.cjs';
@@ -35,6 +36,7 @@ import { SELECT_MIGRATIONS } from './modules/select.cjs';
 import { SIDEBAR_MIGRATIONS } from './modules/sidebar.cjs';
 import { STATUS_MIGRATIONS } from './modules/status.cjs';
 import { STEPPER_MIGRATIONS } from './modules/stepper.cjs';
+import { STYLE_MIGRATIONS } from './modules/style.cjs';
 import { TABLE_MIGRATIONS } from './modules/table.cjs';
 import { TABS_MIGRATIONS } from './modules/tabs.cjs';
 import { TAG_MIGRATIONS } from './modules/tag.cjs';
@@ -79,6 +81,7 @@ const MODULE_REGISTRY = {
   select: SELECT_MIGRATIONS,
   sidebar: SIDEBAR_MIGRATIONS,
   status: STATUS_MIGRATIONS,
+  styles: STYLE_MIGRATIONS,
   table: TABLE_MIGRATIONS,
   tabs: TABS_MIGRATIONS,
   tag: TAG_MIGRATIONS,
@@ -147,6 +150,7 @@ export function migrateLegacy(options: MigrateLegacyOptionsSchema): Rule {
       types: collect(modules, 'types'),
       selectors: collect(modules, 'selectors'),
       attributes: collect(modules, 'attributes'),
+      css: collect(modules, 'css'),
       customRules: collect(modules, 'customRules'),
     };
     return chain([
@@ -164,6 +168,9 @@ export function migrateLegacy(options: MigrateLegacyOptionsSchema): Rule {
         : noop(),
       aggregatedMigrations.attributes.length > 0
         ? createAttributeMigrationRule(aggregatedMigrations.attributes, scope)
+        : noop(),
+      aggregatedMigrations.css.length > 0
+        ? createCssMigrationRule(aggregatedMigrations.css, scope)
         : noop(),
       ...aggregatedMigrations.customRules.map((ruleFactory) => ruleFactory(scope, isStandardTheme)),
     ]);
