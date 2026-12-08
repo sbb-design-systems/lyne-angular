@@ -112,13 +112,15 @@ const generateStructure = (pkg: Package, projectPath: string) => {
       )
     ) {
       const directoryPath = dirname(join(projectPath, module.path));
-      const componentName = basename(directoryPath);
+      // A directory can contain multiple elements (e.g. toggle-slide, toggle-slide-checked-label),
+      // therefore the component name is derived from the file and not from the directory.
+      const componentName = basename(module.path).replace(/\.component\.js$/, '');
       const componentPath = join(directoryPath, `${componentName}.ts`);
       const testPath = join(directoryPath, `${componentName}.spec.ts`);
       const moduleName =
         projectPath !== join(directoryPath, '..')
           ? relative(projectPath, join(directoryPath, '..'))
-          : componentName;
+          : basename(directoryPath);
       const modulePath = join(projectPath, moduleName);
       const commonIndexPath = join(modulePath, 'index.ts');
       const ngPackagePath = join(modulePath, 'ng-package.json');
@@ -171,11 +173,7 @@ export class Sbb${toPascalCase(moduleName)}Module {}
       if (hasCommonModule) {
         // Edit index.ts in the common directory
         const indexContent = readFileSync(commonIndexPath, 'utf8');
-        if (
-          !indexContent
-            .replace(`${relativeComponentPath}.module`, '')
-            .includes(`./${relativeComponentPath}`)
-        ) {
+        if (!indexContent.includes(`from './${relativeComponentPath}';`)) {
           const indexLines = indexContent.split('\n').filter((line) => line.trim() !== '');
           indexLines.push(`export * from './${relativeComponentPath}';`);
           // Sort exports alphabetically, but keep the *.module.ts at the end
@@ -253,7 +251,10 @@ export class Sbb${toPascalCase(moduleName)}Module {}
         writeFileSync(
           testPath,
           testTemplate
-            .replaceAll('__name__', `sbb-${componentName}`)
+            .replaceAll(
+              '__name__',
+              getClassManifestDeclaration(module).tagName ?? `sbb-${componentName}`,
+            )
             .replaceAll(
               '__className__',
               getClassManifestDeclaration(module).name.replace('Element', ''),

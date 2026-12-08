@@ -270,6 +270,16 @@ export const EXAMPLE_COMPONENTS: Record<string, (string | Partial<ExampleData>)[
     'toggle-check-reactive',
     'toggle-check-template-driven',
   ],
+  'toggle-slide': [
+    'toggle-slide-showcase',
+    'toggle-slide-signal',
+    'toggle-slide-reactive',
+    'toggle-slide-template-driven',
+    'toggle-slide-readonly',
+    'toggle-slide-async-validation',
+    'toggle-slide-hint',
+    { id: 'toggle-slide-confirmation-dialog', hasStyle: true },
+  ],
   tooltip: [{ id: 'tooltip-showcase', hasStyle: true }, 'tooltip-basic', 'tooltip-attribute'],
   train: ['train-showcase', 'train-wagon-showcase', 'train-vertical'],
 };
@@ -592,6 +602,15 @@ export async function loadExample(id: string): Promise<Record<string, Type<unkno
     case 'toggle-check-signal':
     case 'toggle-check-template-driven':
       return import('../angular/examples/toggle-check');
+    case 'toggle-slide-async-validation':
+    case 'toggle-slide-confirmation-dialog':
+    case 'toggle-slide-hint':
+    case 'toggle-slide-reactive':
+    case 'toggle-slide-readonly':
+    case 'toggle-slide-showcase':
+    case 'toggle-slide-signal':
+    case 'toggle-slide-template-driven':
+      return import('../angular/examples/toggle-slide');
     case 'tooltip-attribute':
     case 'tooltip-basic':
     case 'tooltip-showcase':
