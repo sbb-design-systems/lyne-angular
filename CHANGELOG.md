@@ -1,5 +1,12 @@
 # Changelog
 
+## [22.13.0](https://github.com/sbb-design-systems/lyne-angular/compare/v22.12.1...v22.13.0) (2026-12-08)
+
+
+### Features
+
+* **toggle-slide:** initial implementation ([#696](https://github.com/sbb-design-systems/lyne-angular/issues/696)) ([562047a](https://github.com/sbb-design-systems/lyne-angular/commit/562047acd88735819db531b98d4cd07f813fc371))
+
 ## [22.12.1](https://github.com/sbb-design-systems/lyne-angular/compare/v22.12.0...v22.12.1) (2026-11-30)
 
 
