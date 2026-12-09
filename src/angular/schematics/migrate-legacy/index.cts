@@ -25,6 +25,7 @@ import { HEADER_LEAN_MIGRATIONS } from './modules/header-lean.cjs';
 import { ICON_MIGRATIONS } from './modules/icon.cjs';
 import { INPUT_MIGRATIONS } from './modules/input.cjs';
 import { LOADING_INDICATOR_MIGRATIONS } from './modules/loading-indicator.cjs';
+import { MENU_MIGRATIONS } from './modules/menu.cjs';
 import { NOTIFICATION_MIGRATIONS } from './modules/notification.cjs';
 import { OVERLAY_MIGRATIONS } from './modules/overlay.cjs';
 import { PAGINATOR_MIGRATIONS } from './modules/paginator.cjs';
@@ -68,7 +69,7 @@ const MODULE_REGISTRY = {
   input: INPUT_MIGRATIONS,
   lightbox: OVERLAY_MIGRATIONS,
   'loading-indicator': LOADING_INDICATOR_MIGRATIONS,
-  // 'menu',
+  menu: MENU_MIGRATIONS,
   notification: NOTIFICATION_MIGRATIONS,
   'notification-toast': TOAST_MIGRATIONS,
   pagination: PAGINATOR_MIGRATIONS,
