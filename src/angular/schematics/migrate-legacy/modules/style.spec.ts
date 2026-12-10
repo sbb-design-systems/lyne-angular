@@ -1,0 +1,69 @@
+import type { Rule } from '@angular-devkit/schematics';
+import { chain } from '@angular-devkit/schematics';
+import { describe, expect, it } from 'vitest';
+
+import { createCommentMigrationRule } from '../migrations/comment-migration.cjs';
+import { createCssMigrationRule } from '../migrations/css-migration.cjs';
+import { MigrateLegacyTestUtils } from '../test-utils.cjs';
+
+import { STYLE_MIGRATIONS } from './style.cjs';
+
+describe('sbb-style', () => {
+  const defaultMigration: Rule = () => {
+    const { comments, css, customRules } = STYLE_MIGRATIONS;
+    return chain([
+      createCommentMigrationRule(comments),
+      createCssMigrationRule(css),
+      ...customRules!.map((rule) => rule()),
+    ]);
+  };
+
+  const migrateCss = (css: string) => MigrateLegacyTestUtils.migrateCssFile(css, defaultMigration);
+
+  describe('css vars', () => {
+    it('should rename variables', async () => {
+      expect(await migrateCss('a { color: var(--sbb-color-grey); --sbb-color-grey: 1; }')).toBe(
+        'a { color: var(--sbb-color-granite); --sbb-color-granite: 1; }',
+      );
+    });
+
+    it('should replace variables without a counterpart by their value', async () => {
+      expect(
+        await migrateCss(
+          'a { c: var(--sbb-color-red-alpha40); m: var(--sbb-border-width-negative); }',
+        ),
+      ).toBe(
+        'a { c: color-mix(in srgb, var(--sbb-color-red) 40%, transparent); m: calc(var(--sbb-border-width-2x) * -1); }',
+      );
+    });
+
+    it('should not touch longer names', async () => {
+      const css = 'a { c: var(--sbb-color-grey-light); }';
+      expect(await migrateCss(css)).toBe(css);
+    });
+
+    it.each([
+      ['--sbb-font-bold', 'FIXME: Also add `font-weight: bold`.'],
+      ['--sbb-font-light', 'FIXME: Also add `font-weight: 300`.'],
+      [
+        '--sbb-font-thin',
+        'FIXME: Thin font is not supported in Lyne. Add `font-weight: 300` instead.',
+      ],
+    ])('should rename %s and add a comment', async (name, message) => {
+      expect(await migrateCss(`a {\n  font-family: var(${name});\n}`)).toBe(
+        `a {\n  /* ${message} */\n  font-family: var(--sbb-font-family);\n}`,
+      );
+    });
+  });
+
+  describe('css classes', () => {
+    it('should rename sbb-input-element', async () => {
+      expect(
+        await MigrateLegacyTestUtils.migrateHtmlFile(
+          '<input class="sbb-input-element" />',
+          defaultMigration,
+        ),
+      ).toBe('<input class="sbb-input" />');
+    });
+  });
+});
