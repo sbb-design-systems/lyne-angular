@@ -26,7 +26,10 @@ export interface ImportRewriteOptions {
 export interface CssMigration {
   /** Old custom property name, including the dashes (e.g., '--sbb-color-red') */
   from: string;
-  /** New custom property name (e.g., '--sbb-color-red-default') */
+  /**
+   * New custom property name (e.g., '--sbb-color-red-default'). Any other value, e.g.
+   * 'calc(var(--x) * -1)', replaces the whole `var(--old)` usage (fallback included).
+   */
   to: string;
 }
 

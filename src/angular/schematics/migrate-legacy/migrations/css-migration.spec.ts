@@ -96,4 +96,18 @@ describe(`sbb-css-migration`, () => {
     const tree = await MigrateLegacyTestUtils.migrateFiles({ '/src/a.html': html }, rule);
     expect(tree.read('/src/a.html')!.toString()).toBe(html);
   });
+
+  it('should replace var() usages with a non-variable value', async () => {
+    const valueRule = createCssMigrationRule([
+      { from: '--m', to: 'color-mix(in srgb, var(--c) 10%, transparent)' },
+      { from: '--r', to: '--sbb-r' },
+    ]);
+    const css = await MigrateLegacyTestUtils.migrateCssFile(
+      'a { a: var(--m); b: var( --m , red ); c: var(--r); --m: 1; d: var(--m-x); }',
+      valueRule,
+    );
+    expect(css).toBe(
+      'a { a: color-mix(in srgb, var(--c) 10%, transparent); b: color-mix(in srgb, var(--c) 10%, transparent); c: var(--sbb-r); --m: 1; d: var(--m-x); }',
+    );
+  });
 });
