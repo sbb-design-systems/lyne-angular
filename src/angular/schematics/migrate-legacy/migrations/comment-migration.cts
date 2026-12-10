@@ -9,13 +9,16 @@ import {
   HTML_DELIMITERS,
   TS_DELIMITERS,
 } from '../../comment-utils.cjs';
-import { getIndent, getLineStart, MigrationEdit, MigrationScope } from '../../utils.cjs';
+import type { MigrationEdit, MigrationScope } from '../../utils.cjs';
+import { getIndent, getLineStart } from '../../utils.cjs';
 import type {
   CommentMigration,
+  CssCommentMigration,
   ElementCommentMigration,
   SymbolCommentMigration,
 } from '../common.cjs';
 import { applyEdits, isTypeScriptFile, visitScopedFiles } from '../common.cjs';
+import { createStyleMigrationRule } from '../style-migration.cjs';
 import { findSymbolReferences } from '../symbol-references.cjs';
 import {
   createTemplateMigrationRule,
@@ -29,6 +32,16 @@ function isElementCommentMigration(
   migration: CommentMigration,
 ): migration is ElementCommentMigration {
   return 'selector' in migration;
+}
+
+function isCssCommentMigration(migration: CommentMigration): migration is CssCommentMigration {
+  return 'cssSymbol' in migration;
+}
+
+function isSymbolCommentMigration(
+  migration: CommentMigration,
+): migration is SymbolCommentMigration {
+  return 'symbol' in migration;
 }
 
 /**
@@ -215,6 +228,53 @@ function createSymbolCommentRule(
 }
 
 /**
+ * Comments every usage of the given CSS custom properties and classes with a `/* *\/` comment
+ * above its line, in stylesheets and inline styles. Usages within comments are ignored.
+ */
+function createCssCommentRule(
+  migrations: CssCommentMigration[],
+  scope: MigrationScope | undefined,
+): Rule {
+  const targets = migrations.map((migration) => {
+    const name = migration.cssSymbol.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // Custom properties must not be a part of a longer name; for classes only the end is relevant.
+    const prefix = migration.cssSymbol.startsWith('--') ? '(?<![\\w-])' : '';
+    return { migration, pattern: new RegExp(`${prefix}${name}(?![\\w-])`, 'g') };
+  });
+
+  return createStyleMigrationRule((css, { kind }) => {
+    if (kind === 'attribute') {
+      return [];
+    }
+
+    const edits: MigrationEdit[] = [];
+    let index = 0;
+    for (const { migration, pattern } of targets) {
+      for (const match of css.matchAll(pattern)) {
+        const lineStart = getLineStart(css, match.index);
+        if (/^\s*(\/\*|\/\/|\*)/.test(css.slice(lineStart))) {
+          continue;
+        }
+        queueComment(
+          css,
+          match.index,
+          { start: '/*', end: '*/' },
+          migration.message,
+          edits,
+          index++,
+          () => undefined,
+        );
+      }
+    }
+    return edits.map(({ offset, length, insertion }) => ({
+      offset,
+      length,
+      insertion: insertion ?? '',
+    }));
+  }, scope);
+}
+
+/**
  * Creates a rule which adds comments to legacy usages without a counterpart in the new library.
  *
  * ```ts
@@ -225,6 +285,9 @@ function createSymbolCommentRule(
  *   { selector: 'sbb-button[mode]', message: 'TODO: ...' },
  *   // Symbol: comment above every usage of SbbCaptchaModule
  *   { symbol: 'SbbCaptchaModule', importedFrom: '@sbb-esta/angular/captcha', message: '...' },
+ *   // CSS: comment above every usage of a custom property or a class in stylesheets
+ *   { cssSymbol: '--sbb-old-var', message: '...' },
+ *   { cssSymbol: '.sbb-old-class', message: '...' },
  * ]);
  * ```
  *
@@ -239,12 +302,12 @@ export function createCommentMigrationRule(
     return noop();
   }
   const elementMigrations = migrations.filter(isElementCommentMigration);
-  const symbolMigrations = migrations.filter(
-    (migration): migration is SymbolCommentMigration => !isElementCommentMigration(migration),
-  );
+  const symbolMigrations = migrations.filter(isSymbolCommentMigration);
+  const cssMigrations = migrations.filter(isCssCommentMigration);
 
   return chain([
     ...(elementMigrations.length ? [createElementCommentRule(elementMigrations, scope)] : []),
     ...(symbolMigrations.length ? [createSymbolCommentRule(symbolMigrations, scope)] : []),
+    ...(cssMigrations.length ? [createCssCommentRule(cssMigrations, scope)] : []),
   ]);
 }

@@ -85,7 +85,17 @@ export interface SymbolCommentMigration extends CommentMigrationBase {
   importedFrom?: string | string[];
 }
 
-export type CommentMigration = ElementCommentMigration | SymbolCommentMigration;
+/**
+ * Comments every usage of a CSS custom property (`--sbb-foo`) or class (`.sbb-foo`) in stylesheets
+ * and inline styles.
+ */
+export interface CssCommentMigration extends CommentMigrationBase {
+  /** Name of the CSS custom property (starting with `--`) or of the class (starting with `.`). */
+  cssSymbol: string;
+}
+
+export type CommentMigration =
+  ElementCommentMigration | SymbolCommentMigration | CssCommentMigration;
 
 /** An attribute which should be dropped, optionally only for a specific value. */
 export type RemovableAttribute = string | { name: string; value?: string };
