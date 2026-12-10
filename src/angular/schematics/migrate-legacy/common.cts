@@ -31,6 +31,18 @@ export interface CssMigration {
 }
 
 /**
+ * Interface for CSS class migrations in templates.
+ */
+export interface CssClassMigration {
+  /** Selector of the elements to migrate; defaults to every element (`*`). */
+  selector?: string;
+  /** Old class name (e.g., 'sbb-old') */
+  from: string;
+  /** New class name (e.g., 'sbb-new') */
+  to: string;
+}
+
+/**
  * Base comment interface, used for both templates and symbols.
  */
 interface CommentMigrationBase {
