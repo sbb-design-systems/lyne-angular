@@ -27,8 +27,8 @@ const selectors: SelectorMigration[] = [
 const attributes: AttributeMigration[] = [
   {
     action: 'remove',
-    attribute: '[sbbChipInput]',
     selector: 'input[sbbChipInput]',
+    attribute: 'sbbChipInput',
   },
   {
     action: 'remove',
@@ -47,8 +47,8 @@ const attributes: AttributeMigration[] = [
   },
   {
     action: 'remove',
-    attribute: '[sbbChipInputFor]',
     selector: 'input[sbbChipInputFor]',
+    attribute: 'sbbChipInputFor',
   },
   {
     action: 'rename',
