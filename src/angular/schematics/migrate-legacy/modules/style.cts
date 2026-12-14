@@ -137,6 +137,7 @@ const css: CssMigration[] = [
     from: '--sbb-transition-default',
     to: 'var(--sbb-animation-duration-6x) var(--sbb-animation-easing)',
   },
+  { from: '@sbb-esta/angular', to: '@sbb-esta/lyne-elements' },
 ];
 
 const cssClasses: CssClassMigration[] = [{ from: 'sbb-input-element', to: 'sbb-input' }];
