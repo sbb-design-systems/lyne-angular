@@ -5,7 +5,7 @@ import { getWorkspace } from '@schematics/angular/utility/workspace';
 
 import type { MigrationEdit, MigrationScope } from '../utils.cjs';
 
-type LyneThemeKind = 'standard' | 'lean';
+export type LyneThemeKind = 'standard' | 'lean';
 
 const LYNE_THEME_REGEX =
   /(?:^|[/~])@sbb-esta\/lyne-elements\/(lean-(?:off-brand-|safety-)?theme|(?:standard|off-brand|safety)-theme)(?:\.css)?$/;
@@ -31,6 +31,8 @@ export interface CssMigration {
    * 'calc(var(--x) * -1)', replaces the whole `var(--old)` usage (fallback included).
    */
   to: string;
+  /** Whether a migration should be restricted to a specific theme */
+  theme?: LyneThemeKind;
 }
 
 /**

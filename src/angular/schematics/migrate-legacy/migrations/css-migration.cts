@@ -2,7 +2,7 @@ import type { Rule } from '@angular-devkit/schematics';
 import { noop } from '@angular-devkit/schematics';
 
 import type { MigrationScope } from '../../utils.cjs';
-import type { CssMigration } from '../common.cjs';
+import type { CssMigration, LyneThemeKind } from '../common.cjs';
 import { createStyleMigrationRule } from '../style-migration.cjs';
 
 /**
@@ -16,8 +16,18 @@ import { createStyleMigrationRule } from '../style-migration.cjs';
  * Only whole names are replaced: `--sbb-a` does not touch `--sbb-a-b`.
  * A `to` which is not a custom property replaces the whole `var(--from)` usage.
  */
-export function createCssMigrationRule(migrations?: CssMigration[], scope?: MigrationScope): Rule {
+export function createCssMigrationRule(
+  migrations?: CssMigration[],
+  scope?: MigrationScope,
+  isStandardTheme?: boolean,
+): Rule {
   if (!migrations || migrations.length === 0) {
+    return noop();
+  }
+
+  const theme: LyneThemeKind = isStandardTheme ? 'standard' : 'lean';
+  const themeFilteredMigrations = migrations.filter((m) => !m.theme || m.theme === theme);
+  if (themeFilteredMigrations.length === 0) {
     return noop();
   }
 
@@ -27,11 +37,13 @@ export function createCssMigrationRule(migrations?: CssMigration[], scope?: Migr
       .sort((a, b) => b.length - a.length)
       .map(escape)
       .join('|');
-  const replacements = new Map(migrations.map(({ from, to }) => [from, to]));
+  const replacements = new Map(themeFilteredMigrations.map(({ from, to }) => [from, to]));
   const isUsageReplacement = ({ from, to }: CssMigration): boolean =>
     from.startsWith('--') && !to.startsWith('--');
-  const renamed = migrations.filter((m) => !isUsageReplacement(m)).map(({ from }) => from);
-  const replaced = migrations.filter(isUsageReplacement).map(({ from }) => from);
+  const renamed = themeFilteredMigrations
+    .filter((m) => !isUsageReplacement(m))
+    .map(({ from }) => from);
+  const replaced = themeFilteredMigrations.filter(isUsageReplacement).map(({ from }) => from);
 
   const alternatives = [
     replaced.length &&

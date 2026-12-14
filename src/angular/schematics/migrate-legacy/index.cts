@@ -170,7 +170,7 @@ export function migrateLegacy(options: MigrateLegacyOptionsSchema): Rule {
         ? createAttributeMigrationRule(aggregatedMigrations.attributes, scope)
         : noop(),
       aggregatedMigrations.css.length > 0
-        ? createCssMigrationRule(aggregatedMigrations.css, scope)
+        ? createCssMigrationRule(aggregatedMigrations.css, scope, isStandardTheme)
         : noop(),
       ...aggregatedMigrations.customRules.map((ruleFactory) => ruleFactory(scope, isStandardTheme)),
     ]);

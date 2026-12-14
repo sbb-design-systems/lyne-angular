@@ -110,4 +110,47 @@ describe(`sbb-css-migration`, () => {
       'a { a: color-mix(in srgb, var(--c) 10%, transparent); b: color-mix(in srgb, var(--c) 10%, transparent); c: var(--sbb-r); --m: 1; d: var(--m-x); }',
     );
   });
+
+  it.each([
+    {
+      theme: 'standard',
+      isStandardTheme: true,
+      expected:
+        'a { a: var(--shared-new); b: var(--standard-new); c: var(--lean-only); d: red; e: var(--lean-value); }',
+    },
+    {
+      theme: 'lean',
+      isStandardTheme: false,
+      expected:
+        'a { a: var(--shared-new); b: var(--lean-new); c: var(--lean-only-new); d: var(--standard-value); e: blue; }',
+    },
+  ])('should apply only unthemed and $theme migrations', async ({ isStandardTheme, expected }) => {
+    const themeRule = createCssMigrationRule(
+      [
+        { from: '--shared', to: '--shared-new' },
+        { from: '--themed', to: '--standard-new', theme: 'standard' },
+        { from: '--themed', to: '--lean-new', theme: 'lean' },
+        { from: '--lean-only', to: '--lean-only-new', theme: 'lean' },
+        { from: '--standard-value', to: 'red', theme: 'standard' },
+        { from: '--lean-value', to: 'blue', theme: 'lean' },
+      ],
+      undefined,
+      isStandardTheme,
+    );
+    const css =
+      'a { a: var(--shared); b: var(--themed); c: var(--lean-only); d: var(--standard-value); e: var(--lean-value); }';
+
+    expect(await MigrateLegacyTestUtils.migrateCssFile(css, themeRule)).toBe(expected);
+  });
+
+  it('should leave styles unchanged when no migrations apply to the theme', async () => {
+    const themeRule = createCssMigrationRule(
+      [{ from: '--standard-only', to: '--standard-new', theme: 'standard' }],
+      undefined,
+      false,
+    );
+    const css = 'a { color: var(--standard-only); }';
+
+    expect(await MigrateLegacyTestUtils.migrateCssFile(css, themeRule)).toBe(css);
+  });
 });
