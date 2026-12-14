@@ -1,9 +1,11 @@
 import type {
+  BreakpointMigration,
   CommentMigration,
   CssClassMigration,
   CssMigration,
   ModuleMigrations,
 } from '../common.cjs';
+import { createBreakpointMigrationRule } from '../migrations/breakpoint-migration.cjs';
 import { createCssClassMigrationRule } from '../migrations/css-class-migration.cjs';
 
 const comments: CommentMigration[] = [
@@ -142,8 +144,27 @@ const css: CssMigration[] = [
 
 const cssClasses: CssClassMigration[] = [{ from: 'sbb-input-element', to: 'sbb-input' }];
 
+// Old breakpoints are snapped to the nearest new one.
+const breakpoints: BreakpointMigration[] = [
+  { name: 'mobile', variable: 'sizeBreakpointMobilePortrait', to: 'small' },
+  { name: 'mobilePortrait', variable: 'sizeBreakpointMobilePortrait', to: 'small' },
+  { name: 'mobileLandscape', variable: 'sizeBreakpointMobileLandscape', to: 'small' },
+  { name: 'tablet', variable: 'sizeBreakpointTabletPortrait', to: 'small' },
+  { name: 'tabletPortrait', variable: 'sizeBreakpointTabletPortrait', to: 'small' },
+  { name: 'tabletLandscape', variable: 'sizeBreakpointTabletLandscape', to: 'small' },
+  { name: 'desktop', variable: 'sizeBreakpointDesktop', to: 'large' },
+  { name: 'desktopLarge', variable: 'sizeBreakpointDesktopLarge', to: 'ultra' },
+  { name: 'desktop2k', variable: 'sizeBreakpointDesktop2k', to: 'ultra' },
+  { name: 'desktopMaxWidth', variable: 'sizeBreakpointDesktopMaxWidth', to: 'ultra' },
+  { name: 'desktop4k', variable: 'sizeBreakpointDesktop4k', to: 'ultra' },
+  { name: 'desktop5k', variable: 'sizeBreakpointDesktop5k', to: 'ultra' },
+];
+
 export const STYLE_MIGRATIONS: Partial<ModuleMigrations> = {
   comments,
   css,
-  customRules: [(scope) => createCssClassMigrationRule(cssClasses, scope)],
+  customRules: [
+    (scope) => createCssClassMigrationRule(cssClasses, scope),
+    (scope) => createBreakpointMigrationRule(breakpoints, scope),
+  ],
 };

@@ -36,6 +36,22 @@ export interface CssMigration {
 }
 
 /**
+ * Interface for migrations of SCSS breakpoints: the names of the `mq` mixin
+ * and the breakpoint variables.
+ */
+export interface BreakpointMigration {
+  /** Old breakpoint name used with the `mq` mixin (e.g., 'desktop') */
+  name: string;
+  /** Old breakpoint variable without the leading `$` (e.g., 'sizeBreakpointDesktop') */
+  variable?: string;
+  /**
+   * New breakpoint name (e.g., 'large'). The name 'zero' is only applied to lower bounds (`$from`),
+   * because a media query up to 0 can not be expressed.
+   */
+  to: string;
+}
+
+/**
  * Interface for CSS class migrations in templates.
  */
 export interface CssClassMigration {

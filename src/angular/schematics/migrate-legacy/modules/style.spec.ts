@@ -62,6 +62,37 @@ describe('sbb-style', () => {
     });
   });
 
+  describe('breakpoints', () => {
+    it.each([
+      ['mobileLandscape', 'small'],
+      ['tabletPortrait', 'small'],
+      ['tabletLandscape', 'small'],
+      ['desktop', 'large'],
+      ['desktopLarge', 'ultra'],
+      ['desktop2k', 'ultra'],
+      ['desktopMaxWidth', 'ultra'],
+      ['desktop4k', 'ultra'],
+      ['desktop5k', 'ultra'],
+    ])('should snap the mq breakpoint %s to %s', async (from, to) => {
+      const use = "@use '@sbb-esta/angular' as sbb;\n";
+      // The css migration renames the `@use` path before the breakpoints are migrated.
+      const migratedUse = "@use '@sbb-esta/lyne-elements' as sbb;\n";
+      expect(await migrateCss(`${use}@include sbb.mq($from: ${from}) { a: b; }`)).toBe(
+        `${migratedUse}@include sbb.mq($from: ${to}) { a: b; }`,
+      );
+    });
+
+    it('should replace breakpoint variables', async () => {
+      expect(
+        await migrateCss(
+          '@media only screen and (max-width: sbb.$sizeBreakpointTabletLandscape) { a { b: c } }',
+        ),
+      ).toBe(
+        '@media only screen and (max-width: sbb.mq-get-breakpoint-width(small)) { a { b: c } }',
+      );
+    });
+  });
+
   describe('css classes', () => {
     it('should rename sbb-input-element', async () => {
       expect(
