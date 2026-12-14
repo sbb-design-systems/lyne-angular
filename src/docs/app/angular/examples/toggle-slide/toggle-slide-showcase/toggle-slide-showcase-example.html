@@ -1,0 +1,33 @@
+<sbb-toggle-slide
+  aria-label="Journey check-in"
+  [formField]="controls.model"
+  [size]="controls.size().value()"
+>
+  <sbb-toggle-slide-unchecked-label>To start pull right</sbb-toggle-slide-unchecked-label>
+  <sbb-toggle-slide-checked-label>To stop pull left</sbb-toggle-slide-checked-label>
+</sbb-toggle-slide>
+
+<p>
+  <sbb-card color="milk">
+    Value: <code>{{ controls.model().value() }}</code>
+  </sbb-card>
+</p>
+
+<sbb-title level="5">Properties</sbb-title>
+<div class="sbb-controls-table">
+  <label>Size</label>
+  <sbb-radio-button-group aria-label="Size" [formField]="controls.size" allowEmptySelection>
+    <sbb-radio-button value="s">s</sbb-radio-button>
+    <sbb-radio-button value="m">m</sbb-radio-button>
+    <sbb-radio-button value="l">l</sbb-radio-button>
+  </sbb-radio-button-group>
+
+  <label for="checked">Checked</label>
+  <sbb-checkbox id="checked" [formField]="controls.model"></sbb-checkbox>
+
+  <label for="disabled">Disabled</label>
+  <sbb-checkbox id="disabled" [formField]="controls.disabled"></sbb-checkbox>
+
+  <label for="readonly">Readonly</label>
+  <sbb-checkbox id="readonly" [formField]="controls.readonly"></sbb-checkbox>
+</div>

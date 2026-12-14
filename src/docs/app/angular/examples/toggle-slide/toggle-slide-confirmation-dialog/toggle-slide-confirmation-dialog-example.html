@@ -1,0 +1,47 @@
+<sbb-title level="6" #title>Signal state</sbb-title>
+<sbb-toggle-slide
+  [ariaLabelledByElements]="[title]"
+  [ariaDescribedByElements]="[description]"
+  [confirmationDialog]="confirmationDialog"
+  [checked]="signalOn()"
+  [readOnly]="signalOn()"
+  [(ngModel)]="signalOn"
+  (validate)="validate($event)"
+>
+  <sbb-toggle-slide-unchecked-label>
+    Pull right to turn the signal on
+  </sbb-toggle-slide-unchecked-label>
+  <sbb-toggle-slide-checked-label>The signal is on!</sbb-toggle-slide-checked-label>
+</sbb-toggle-slide>
+<span class="sbb-screen-reader-only" #description>
+  @if (signalOn()) {
+    The signal is on. This state cannot be undone.
+  } @else {
+    The signal is off. Would you like to turn it on?
+  }
+</span>
+<p>
+  <sbb-secondary-button (click)="signalOn.set(false)">Reset</sbb-secondary-button>
+</p>
+
+<p>
+  <sbb-card color="milk">
+    Value: <code>{{ signalOn() }}</code>
+  </sbb-card>
+</p>
+
+<sbb-dialog #confirmationDialog>
+  <sbb-dialog-title>Confirm signal activation</sbb-dialog-title>
+  <sbb-dialog-content>
+    Do you want to turn on the signal? This action cannot be undone.
+  </sbb-dialog-content>
+  <sbb-dialog-actions>
+    <sbb-secondary-button sbb-dialog-close="false" sbb-focus-initial>Cancel</sbb-secondary-button>
+    <sbb-button sbb-dialog-close="true">Confirm</sbb-button>
+  </sbb-dialog-actions>
+</sbb-dialog>
+
+<p>
+  When attempting to change the state using the keyboard, this example displays an additional
+  confirmation dialog.
+</p>

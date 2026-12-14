@@ -462,6 +462,11 @@ export const PACKAGES: Record<string, ShowcaseMetaPackage> = {
             keywords: keywordsMap.angular.components.toggleCheck,
           },
           {
+            label: 'Toggle Slide',
+            link: './components/toggle-slide',
+            keywords: keywordsMap.angular.components.toggleSlide,
+          },
+          {
             label: 'Tooltip',
             link: './components/tooltip',
             keywords: keywordsMap.angular.components.tooltip,
