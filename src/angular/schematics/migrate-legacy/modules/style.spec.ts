@@ -54,6 +54,12 @@ describe('sbb-style', () => {
         `a {\n  /* ${message} */\n  font-family: var(--sbb-font-family);\n}`,
       );
     });
+
+    it('should comment on the removed scaling factor', async () => {
+      expect(await migrateCss('a {\n  width: var(--sbb-scaling-factor);\n}')).toBe(
+        'a {\n  /* FIXME: This variable does not exist in Lyne. */\n  width: var(--sbb-scaling-factor);\n}',
+      );
+    });
   });
 
   describe('css classes', () => {
@@ -64,6 +70,41 @@ describe('sbb-style', () => {
           defaultMigration,
         ),
       ).toBe('<input class="sbb-input" />');
+    });
+
+    it.each([
+      'sbb-text-scaled',
+      'sbb-copy',
+      'sbb-text-lead',
+      'sbb-clean-list',
+      'sbb-focused',
+      'sbb-readonly',
+      'sbb-form-field-invalid',
+      'sbb-fieldset',
+      'sbb-button-reset',
+      'sbb-button-reset-frameless',
+    ])('should comment deprecated %s class', async (className) => {
+      const html = `<div class="${className}"></div>`;
+      const result = await MigrateLegacyTestUtils.migrateHtmlFile(html, defaultMigration);
+      expect(result).toBe(
+        `<!-- FIXME: CSS class .${className} does not exist in Lyne. -->\n${html}`,
+      );
+      expect(await MigrateLegacyTestUtils.migrateHtmlFile(result, defaultMigration)).toBe(result);
+    });
+
+    it.each([
+      ['sbb-link-group', 'sbb-link-list'],
+      ['sbb-table-wrapper', 'sbb-table-wrapper'],
+    ])('should suggest %s replacement component', async (className, component) => {
+      const html = `<div class="${className}"></div>`;
+      expect(await MigrateLegacyTestUtils.migrateHtmlFile(html, defaultMigration)).toBe(
+        `<!-- FIXME: This class does not exist in Lyne. Use ${component} component. -->\n${html}`,
+      );
+    });
+
+    it('should not comment on the table wrapper component', async () => {
+      const html = '<sbb-table-wrapper></sbb-table-wrapper>';
+      expect(await MigrateLegacyTestUtils.migrateHtmlFile(html, defaultMigration)).toBe(html);
     });
   });
 });

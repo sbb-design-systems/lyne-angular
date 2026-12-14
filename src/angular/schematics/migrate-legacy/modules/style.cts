@@ -13,9 +13,29 @@ const comments: CommentMigration[] = [
     cssSymbol: '--sbb-font-thin',
     message: 'FIXME: Thin font is not supported in Lyne. Add `font-weight: 300` instead.',
   },
+  { cssSymbol: '--sbb-scaling-factor', message: 'FIXME: This variable does not exist in Lyne.' },
+  ...[
+    '.sbb-text-scaled',
+    '.sbb-copy',
+    '.sbb-text-lead',
+    '.sbb-clean-list',
+    '.sbb-focused',
+    '.sbb-readonly',
+    '.sbb-form-field-invalid',
+    '.sbb-fieldset',
+    '.sbb-button-reset',
+    '.sbb-button-reset-frameless',
+  ].map((selector) => ({
+    selector,
+    message: `FIXME: CSS class ${selector} does not exist in Lyne.`,
+  })),
   {
-    cssSymbol: '--sbb-scaling-factor',
-    message: `FIXME: This variable doesn't exist anymore. Remove or create your own replacement.`,
+    selector: '.sbb-link-group',
+    message: 'FIXME: This class does not exist in Lyne. Use sbb-link-list component.',
+  },
+  {
+    selector: '.sbb-table-wrapper',
+    message: 'FIXME: This class does not exist in Lyne. Use sbb-table-wrapper component.',
   },
 ];
 
@@ -119,10 +139,10 @@ const css: CssMigration[] = [
   },
 ];
 
-const cssClass: CssClassMigration[] = [{ from: 'sbb-input-element', to: 'sbb-input' }];
+const cssClasses: CssClassMigration[] = [{ from: 'sbb-input-element', to: 'sbb-input' }];
 
 export const STYLE_MIGRATIONS: Partial<ModuleMigrations> = {
   comments,
   css,
-  customRules: [(scope) => createCssClassMigrationRule(cssClass, scope)],
+  customRules: [(scope) => createCssClassMigrationRule(cssClasses, scope)],
 };
