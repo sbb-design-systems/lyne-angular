@@ -1,5 +1,12 @@
 # Changelog
 
+## [22.13.1](https://github.com/sbb-design-systems/lyne-angular/compare/v22.13.0...v22.13.1) (2026-12-15)
+
+
+### Code Refactoring
+
+* update Lyne elements ([#699](https://github.com/sbb-design-systems/lyne-angular/issues/699)) ([3da6cf8](https://github.com/sbb-design-systems/lyne-angular/commit/3da6cf8e8cd17649b94b85d839b0aef1e42c068b))
+
 ## [22.13.0](https://github.com/sbb-design-systems/lyne-angular/compare/v22.12.1...v22.13.0) (2026-12-08)
 
 
