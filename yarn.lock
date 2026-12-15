@@ -1832,17 +1832,17 @@
   integrity sha512-ZkLBJqaE/IYkND7whCZKajnuI8V9R1c/y1rRIaAeRsK4ZlEoL3csmiDUumAXZ9XartRmluRKUhKdzj18Yg0V5Q==
 
 "@sbb-esta/lyne-elements-experimental@npm:@sbb-esta/lyne-elements-experimental-dev@v5-dev":
-  version "5.16.0-dev.1797055566"
-  resolved "https://registry.yarnpkg.com/@sbb-esta/lyne-elements-experimental-dev/-/lyne-elements-experimental-dev-5.16.0-dev.1797055566.tgz#685274c7e2a009bbad2f246e99ef7ee8817f9bdb"
-  integrity sha512-v/f9oaoik3Ad9zicyreS4+x12kEEfTqmr4GroK/FCOX3woc697pQU1QeotPcjp1X+bpTcd87R/qxZF4bOZgP3Q==
+  version "5.16.0-dev.1797240685"
+  resolved "https://registry.yarnpkg.com/@sbb-esta/lyne-elements-experimental-dev/-/lyne-elements-experimental-dev-5.16.0-dev.1797240685.tgz#b7f2f693c1a0fa53202f8ebc0118bc4d3b341926"
+  integrity sha512-jqOuz0NRBWz6MrwdxyNAsdfH0TaOGc/les8ReKbmgIzMYg3O051D3utOWIesD37+Ebq214nbm2M++5BrpbfVDQ==
   dependencies:
     lit "^3.3.3"
     tslib "^2.9.1"
 
 "@sbb-esta/lyne-elements@npm:@sbb-esta/lyne-elements-dev@v5-dev":
-  version "5.16.0-dev.1797055559"
-  resolved "https://registry.yarnpkg.com/@sbb-esta/lyne-elements-dev/-/lyne-elements-dev-5.16.0-dev.1797055559.tgz#6ded75128f2f578018844c78f4bc3cc81075d481"
-  integrity sha512-/LF/jVulpQQKA9cpEnq93W6rBi1oKFvvMUavqzK5HLhYgaOOdTJpQUnuvkSzFb8scVbtc4qE8T28OEhyFEIQkA==
+  version "5.16.0-dev.1797240678"
+  resolved "https://registry.yarnpkg.com/@sbb-esta/lyne-elements-dev/-/lyne-elements-dev-5.16.0-dev.1797240678.tgz#aa9440cf57d512069ae7956efa03577623cd2a94"
+  integrity sha512-eaWE4pCFzS5xov3bMfCn9N+FtE5df3F5xT5ybpHZpX2bs0K0k6LOL5RqtsFVbfzZ5G4rbObkgzKWmJPUPyNUkA==
   dependencies:
     "@lit-labs/observers" "^2.1.0"
     lit "^3.3.3"
