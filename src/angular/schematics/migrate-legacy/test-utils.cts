@@ -24,6 +24,10 @@ export class MigrateLegacyTestUtils {
     return MigrateLegacyTestUtils._migrateFile('/src/app/app.component.ts', content, rule);
   }
 
+  static migrateCssFile(content: string, rule: Rule): Promise<string> {
+    return MigrateLegacyTestUtils._migrateFile('/src/app/app.component.scss', content, rule);
+  }
+
   static async migrateFiles(files: Record<string, string>, rule: Rule): Promise<Tree> {
     const tree = new UnitTestTree(new HostTree());
     for (const [filePath, content] of Object.entries(files)) {

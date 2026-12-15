@@ -450,4 +450,58 @@ describe('sbb-comment-migration', () => {
       );
     });
   });
+
+  describe('css', () => {
+    const rule = createCommentMigrationRule([
+      { cssSymbol: '--sbb-old', message: 'FIXME: var removed.' },
+      { cssSymbol: '.old-class', message: 'FIXME: class removed.' },
+    ]);
+
+    it('should comment custom properties and classes in stylesheets', async () => {
+      const test = await MigrateLegacyTestUtils.migrateCssFile(
+        [
+          '.old-class {',
+          '  color: var(--sbb-old);',
+          '  --sbb-old: 1; --sbb-old-x: 2;',
+          '}',
+          'a.old-class-x {}',
+        ].join('\n'),
+        rule,
+      );
+      expect(test).toBe(
+        [
+          '/* FIXME: class removed. */',
+          '.old-class {',
+          '  /* FIXME: var removed. */',
+          '  color: var(--sbb-old);',
+          '  /* FIXME: var removed. */',
+          '  --sbb-old: 1; --sbb-old-x: 2;',
+          '}',
+          'a.old-class-x {}',
+        ].join('\n'),
+      );
+    });
+
+    it('should be idempotent', async () => {
+      const once = await MigrateLegacyTestUtils.migrateCssFile(
+        'a { color: var(--sbb-old); }',
+        rule,
+      );
+      expect(once).toBe(await MigrateLegacyTestUtils.migrateCssFile(once, rule));
+    });
+
+    it('should comment inline styles', async () => {
+      const result = await MigrateLegacyTestUtils.migrateTsFile(
+        [
+          "import { Component } from '@angular/core';",
+          '@Component({ styles: `',
+          '  a { color: var(--sbb-old); }',
+          '` })',
+          'class A {}',
+        ].join('\n'),
+        rule,
+      );
+      expect(result).toContain('  /* FIXME: var removed. */\n  a { color: var(--sbb-old); }');
+    });
+  });
 });

@@ -11,11 +11,12 @@ import { BADGE_MIGRATIONS, DEPRECATED_BADGE_ATTRIBUTES } from './badge.cjs';
 
 describe('sbb-badge', () => {
   const defaultMigration: Rule = () => {
-    const { importPaths, comments, attributes } = BADGE_MIGRATIONS;
+    const { importPaths, comments, attributes, customRules } = BADGE_MIGRATIONS;
     return chain([
       createImportPathMigrationRule(importPaths),
       createCommentMigrationRule(comments),
       createAttributeMigrationRule(attributes),
+      ...customRules!.map((rule) => rule()),
     ]);
   };
 
@@ -65,6 +66,28 @@ describe('sbb-badge', () => {
           defaultMigration,
         ),
       ).toBe('<h3 sbb-badge="4" sbb-badge-disabled>Text with a badge</h3>');
+    });
+
+    it.each(['sbb-badge', 'sbb-badge-content', 'sbb-badge-above', 'sbb-badge-after'])(
+      'should comment deprecated %s class',
+      async (className) => {
+        const html = `<div class="${className}"></div>`;
+        const result = await MigrateLegacyTestUtils.migrateHtmlFile(html, defaultMigration);
+        expect(result).toBe(
+          `<!-- FIXME: CSS class .${className} does not exist in Lyne. Check documentation of badge. -->\n${html}`,
+        );
+        expect(await MigrateLegacyTestUtils.migrateHtmlFile(result, defaultMigration)).toBe(result);
+      },
+    );
+
+    it('should rename the hidden badge class in static and bound classes', async () => {
+      const html =
+        `<div class="sbb-badge-hidden sbb-badge-hidden-extra" ` +
+        `[class.sbb-badge-hidden]="hidden" [ngClass]="{ 'sbb-badge-hidden': hidden }"></div>`;
+      expect(await MigrateLegacyTestUtils.migrateHtmlFile(html, defaultMigration)).toBe(
+        `<div class="sbb-badge-disabled sbb-badge-hidden-extra" ` +
+          `[class.sbb-badge-disabled]="hidden" [ngClass]="{ 'sbb-badge-disabled': hidden }"></div>`,
+      );
     });
 
     it('should migrate in inline templates', async () => {

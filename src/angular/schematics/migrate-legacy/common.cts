@@ -5,7 +5,7 @@ import { getWorkspace } from '@schematics/angular/utility/workspace';
 
 import type { MigrationEdit, MigrationScope } from '../utils.cjs';
 
-type LyneThemeKind = 'standard' | 'lean';
+export type LyneThemeKind = 'standard' | 'lean';
 
 const LYNE_THEME_REGEX =
   /(?:^|[/~])@sbb-esta\/lyne-elements\/(lean-(?:off-brand-|safety-)?theme|(?:standard|off-brand|safety)-theme)(?:\.css)?$/;
@@ -18,6 +18,49 @@ export interface ImportRewriteOptions {
   oldImport: string;
   /** New import path (e.g., '@sbb-esta/lyne-angular/button') */
   newImport: string;
+}
+
+/**
+ * Interface for CSS migrations: a find/replace of a CSS custom property in stylesheets.
+ */
+export interface CssMigration {
+  /** Old custom property name, including the dashes (e.g., '--sbb-color-red') */
+  from: string;
+  /**
+   * New custom property name (e.g., '--sbb-color-red-default'). Any other value, e.g.
+   * 'calc(var(--x) * -1)', replaces the whole `var(--old)` usage (fallback included).
+   */
+  to: string;
+  /** Whether a migration should be restricted to a specific theme */
+  theme?: LyneThemeKind;
+}
+
+/**
+ * Interface for migrations of SCSS breakpoints: the names of the `mq` mixin
+ * and the breakpoint variables.
+ */
+export interface BreakpointMigration {
+  /** Old breakpoint name used with the `mq` mixin (e.g., 'desktop') */
+  name: string;
+  /** Old breakpoint variable without the leading `$` (e.g., 'sizeBreakpointDesktop') */
+  variable?: string;
+  /**
+   * New breakpoint name (e.g., 'large'). The name 'zero' is only applied to lower bounds (`$from`),
+   * because a media query up to 0 can not be expressed.
+   */
+  to: string;
+}
+
+/**
+ * Interface for CSS class migrations in templates.
+ */
+export interface CssClassMigration {
+  /** Selector of the elements to migrate; defaults to every element (`*`). */
+  selector?: string;
+  /** Old class name (e.g., 'sbb-old') */
+  from: string;
+  /** New class name (e.g., 'sbb-new') */
+  to: string;
 }
 
 /**
@@ -63,7 +106,17 @@ export interface SymbolCommentMigration extends CommentMigrationBase {
   importedFrom?: string | string[];
 }
 
-export type CommentMigration = ElementCommentMigration | SymbolCommentMigration;
+/**
+ * Comments every usage of a CSS custom property (`--sbb-foo`) or class (`.sbb-foo`) in stylesheets
+ * and inline styles.
+ */
+export interface CssCommentMigration extends CommentMigrationBase {
+  /** Name of the CSS custom property (starting with `--`) or of the class (starting with `.`). */
+  cssSymbol: string;
+}
+
+export type CommentMigration =
+  ElementCommentMigration | SymbolCommentMigration | CssCommentMigration;
 
 /** An attribute which should be dropped, optionally only for a specific value. */
 export type RemovableAttribute = string | { name: string; value?: string };
@@ -255,6 +308,7 @@ export interface ModuleMigrations {
   types: TypeMigration[];
   selectors: SelectorMigration[];
   attributes: AttributeMigration[];
+  css: CssMigration[];
   customRules: ((scope?: MigrationScope, isStandardTheme?: boolean) => Rule)[];
 }
 
@@ -349,6 +403,11 @@ export async function getProjectScope(tree: Tree, projectName: string): Promise<
 /** Whether the given file is a TypeScript source file (declaration files excluded). */
 export function isTypeScriptFile(filePath: string): boolean {
   return isMigratableFile(filePath) && filePath.endsWith('.ts') && !filePath.endsWith('.d.ts');
+}
+
+/** Whether the given file is a stylesheet. */
+export function isStyleFile(filePath: string): boolean {
+  return isMigratableFile(filePath) && /\.(css|scss|sass|less)$/.test(filePath);
 }
 
 /** Whether the given file is an external (`templateUrl`) template. */

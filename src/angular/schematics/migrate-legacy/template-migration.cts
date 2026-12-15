@@ -21,7 +21,7 @@ import type { ParsedSelector, RemovableAttribute } from './common.cjs';
 import { applyEdits, isHtmlFile, isTypeScriptFile, visitScopedFiles } from './common.cjs';
 
 /** A template which is declared inline via the `template` property of `@Component`. */
-interface InlineTemplate {
+export interface InlineTemplate {
   /** The raw template source, exactly as written in the file (escape sequences are not decoded). */
   content: string;
   /** Offset of `content` within the containing TypeScript file. */
@@ -35,10 +35,10 @@ interface InlineTemplate {
 }
 
 /** Quote character of the literal enclosing an inline template. */
-type InlineQuote = '"' | "'" | '`';
+export type InlineQuote = '"' | "'" | '`';
 
 /** The effective text of an inline template literal together with a map back to the source. */
-interface DecodedTemplate {
+export interface DecodedTemplate {
   /** The template text with all escape sequences resolved; this is what the template parser sees. */
   text: string;
   /**
@@ -122,7 +122,12 @@ const SIMPLE_ESCAPES: Record<string, string> = {
  * of its literal. Decode it with {@link decodeInlineTemplate} before parsing it:
  * the decoded offsets are mapped back to the file through the returned `offsets`.
  */
-function findInlineTemplates(filePath: string, fileContent: string): InlineTemplate[] {
+export function findInlineTemplates(
+  filePath: string,
+  fileContent: string,
+  /** `styles` also supports an array of literals. */
+  propertyName: 'template' | 'styles' = 'template',
+): InlineTemplate[] {
   const sourceFile = ts.createSourceFile(filePath, fileContent, ts.ScriptTarget.Latest, true);
   const templates: InlineTemplate[] = [];
 
@@ -194,27 +199,31 @@ function findInlineTemplates(filePath: string, fileContent: string): InlineTempl
           if (
             !ts.isPropertyAssignment(property) ||
             !(ts.isIdentifier(property.name) || ts.isStringLiteral(property.name)) ||
-            property.name.text !== 'template'
+            property.name.text !== propertyName
           ) {
             continue;
           }
 
           const initializer = property.initializer;
-          if (
-            !ts.isStringLiteral(initializer) &&
-            !ts.isNoSubstitutionTemplateLiteral(initializer)
-          ) {
-            continue;
-          }
+          const literals =
+            propertyName === 'styles' && ts.isArrayLiteralExpression(initializer)
+              ? initializer.elements
+              : [initializer];
 
-          // Skip the enclosing quotes / backticks.
-          const start = initializer.getStart(sourceFile) + 1;
-          const end = initializer.getEnd() - 1;
-          templates.push({
-            content: fileContent.slice(start, end),
-            start,
-            quote: fileContent[start - 1] as InlineQuote,
-          });
+          for (const literal of literals) {
+            if (!ts.isStringLiteral(literal) && !ts.isNoSubstitutionTemplateLiteral(literal)) {
+              continue;
+            }
+
+            // Skip the enclosing quotes / backticks.
+            const start = literal.getStart(sourceFile) + 1;
+            const end = literal.getEnd() - 1;
+            templates.push({
+              content: fileContent.slice(start, end),
+              start,
+              quote: fileContent[start - 1] as InlineQuote,
+            });
+          }
         }
       }
     }
@@ -234,7 +243,7 @@ function findInlineTemplates(filePath: string, fileContent: string): InlineTempl
  * Returns `undefined` for content with malformed or (in template literals) forbidden escapes,
  * which cannot be interpreted reliably.
  */
-function decodeInlineTemplate(raw: string, quote: InlineQuote): DecodedTemplate | undefined {
+export function decodeInlineTemplate(raw: string, quote: InlineQuote): DecodedTemplate | undefined {
   let text = '';
   const offsets: number[] = [];
 
@@ -339,7 +348,7 @@ function escapeForInlineLiteral(text: string, quote: InlineQuote): string {
 }
 
 /** Maps an edit of a decoded inline template back to the file source and escapes its insertion. */
-function toSourceEdit(
+export function toSourceEdit(
   edit: MigrationEdit,
   template: InlineTemplate & { quote: InlineQuote },
   decoded: DecodedTemplate,
