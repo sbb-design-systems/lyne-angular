@@ -1,5 +1,12 @@
 # Changelog
 
+## [22.13.2](https://github.com/sbb-design-systems/lyne-angular/compare/v22.13.1...v22.13.2) (2026-12-15)
+
+
+### Miscellaneous Chores
+
+* prepare release 22.13.2 ([5ea0a70](https://github.com/sbb-design-systems/lyne-angular/commit/5ea0a70740f7e2c926985bd77418a8e12a597661))
+
 ## [22.13.0](https://github.com/sbb-design-systems/lyne-angular/compare/v22.12.1...v22.13.0) (2026-12-08)
 
 
