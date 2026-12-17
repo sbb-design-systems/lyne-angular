@@ -13,13 +13,14 @@ import { CHIP_MIGRATIONS } from './chip.cjs';
 
 describe('sbb-chip', () => {
   const defaultMigration: Rule = () => {
-    const { importPaths, comments, types, attributes, selectors } = CHIP_MIGRATIONS;
+    const { importPaths, comments, types, attributes, selectors, customRules } = CHIP_MIGRATIONS;
     return chain([
       createImportPathMigrationRule(importPaths),
       createCommentMigrationRule(comments),
       createTypeMigrationRule(types),
       createTemplateSelectorMigrationRule(selectors),
       createAttributeMigrationRule(attributes),
+      ...customRules!.map((rule) => rule()),
     ]);
   };
 
@@ -138,21 +139,44 @@ describe('sbb-chip', () => {
       });
     });
 
+    describe('chip input', () => {
+      it('moves config to the parent group', async () => {
+        const migrated = await migrateTemplate(
+          [
+            '<sbb-chip-list>',
+            '  <input sbbChipInput sbbChipInputAddOnBlur [sbbChipInputSeparatorKeyCodes]="[13, 188]" (sbbChipInputTokenEnd)="add($event)"/>',
+            '</sbb-chip-list>',
+          ].join('\n'),
+        );
+        expect(migrated).toBe(
+          [
+            '<!-- FIXME: `separatorKeys` accepts keys (e.g. `Enter`, `,`), not key codes. Adjust the migrated value. -->',
+            '<sbb-chip-group addOnBlur [separatorKeys]="[13, 188]" (chipInputTokenEnd)="add($event)">',
+            '  <input/>',
+            '</sbb-chip-group>',
+          ].join('\n'),
+        );
+      });
+
+      it('moves config to the group referenced by sbbChipInputFor', async () => {
+        const migrated = await migrateTemplate(
+          [
+            '<sbb-chip-list #a></sbb-chip-list>',
+            '<sbb-chip-list #b></sbb-chip-list>',
+            '<input [sbbChipInputFor]="b" [sbbChipInputAddOnBlur]="true"/>',
+          ].join('\n'),
+        );
+        expect(migrated).toBe(
+          [
+            '<sbb-chip-group #a></sbb-chip-group>',
+            '<sbb-chip-group [addOnBlur]="true" #b></sbb-chip-group>',
+            '<input/>',
+          ].join('\n'),
+        );
+      });
+    });
+
     describe('comment', () => {
-      it('add FIXME for sbbChipInputSeparatorKeyCodes', async () => {
-        const migrated = await migrateTemplate(
-          '<input type="text" [sbbChipInputSeparatorKeyCodes]="[13, 188]"/>',
-        );
-        expect(migrated).toContain('FIXME: use `[separatorKeys]` on the `sbb-chip-group` instead.');
-      });
-
-      it('add FIXME for sbbChipInputAddOnBlur', async () => {
-        const migrated = await migrateTemplate(
-          '<input type="text" [sbbChipInputAddOnBlur]="true"/>',
-        );
-        expect(migrated).toContain('FIXME: use `[addOnBlur]` on the `sbb-chip-group` instead.');
-      });
-
       it('add FIXME for errorStateMatcher', async () => {
         const migrated = await migrateTemplate(
           '<sbb-chip [errorStateMatcher]="myMatcher"></sbb-chip>',
@@ -165,15 +189,6 @@ describe('sbb-chip', () => {
       it('add FIXME for destroyed event', async () => {
         const migrated = await migrateTemplate('<sbb-chip (destroyed)="onDestroyed()"></sbb-chip>');
         expect(migrated).toContain('FIXME: `destroyed` event does not exist in lyne-angular.');
-      });
-
-      it('comment - add FIXME for sbbChipInputTokenEnd', async () => {
-        const migrated = await migrateTemplate(
-          '<sbb-chip (sbbChipInputTokenEnd)="onTokenEnd()"></sbb-chip>',
-        );
-        expect(migrated).toContain(
-          'FIXME: use `(chipInputTokenEnd)` on the `sbb-chip-group` instead.',
-        );
       });
 
       it('comment - add FIXME for SBB_CHIPS_DEFAULT_OPTIONS token', async () => {
