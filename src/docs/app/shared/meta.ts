@@ -71,6 +71,11 @@ export const PACKAGES: Record<string, ShowcaseMetaPackage> = {
             label: 'I18n',
             link: 'guides/i18n',
           },
+          {
+            label: 'Migrate from @sbb-esta/angular',
+            link: './guides/migration',
+            keywords: keywordsMap.angular.guides.migration,
+          },
         ],
       },
       {
